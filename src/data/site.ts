@@ -17,7 +17,7 @@ export const person = {
 
 export const profiles = [
   { name: "GitHub", handle: "kramit1116", url: "https://github.com/kramit1116" },
-  { name: "LinkedIn", handle: "amit-kumar-verma", url: "https://www.linkedin.com/in/amit-kumar-verma-a34511273" },
+  { name: "LinkedIn", handle: "kramit1116", url: "https://www.linkedin.com/in/kramit1116" },
   { name: "X", handle: "@kramit1116", url: "https://x.com/kramit1116" },
   { name: "Hugging Face", handle: "kramit1116", url: "https://huggingface.co/kramit1116" },
   { name: "LeetCode", handle: "kramit1116", url: "https://leetcode.com/u/kramit1116/" },
