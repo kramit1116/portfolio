@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Not found — Amit Kumar Verma">
+  <div class="wrap nf">
+    <p class="mono code">404</p>
+    <h1 class="h2">This page isn't in the index.</h1>
+    <p class="lede">The link may be old. Everything that exists is one click away.</p>
+    <p><a class="btn primary" href="/">Go home</a> <a class="btn" href="/results">Results index</a></p>
+  </div>
+</Base>
+<style>
+  .nf { padding-top: clamp(64px, 12vw, 140px); }
+  .code { font-size: 14px; color: var(--amber); margin-bottom: 16px; }
+  .lede { margin-bottom: 28px; }
+</style>
