@@ -1,0 +1,68 @@
+---
+import { education, certificates } from "../data/site";
+const principles = [
+  ["Baseline first", "A model is compared with the simple thing before anything else: rules, popularity, one request at a time. If it barely wins, the README says so."],
+  ["Every number has a source", "Results come from scripts that write them to files in the repo. The README points to the file, and so does this site."],
+  ["Limits are written down", "Each project has a Limitations section: what was not measured, what breaks, what a real deployment would still need."],
+  ["The build is the proof", "Tests, type checks, browser tests and docker compose runs in CI on every push. A green badge, not a claim."],
+];
+---
+<section id="about">
+  <div class="wrap">
+    <p class="label"><b>§ 02</b> About</p>
+    <div class="cols">
+      <div>
+        <h2 class="h2">I'd rather understand a system than only call it.</h2>
+        <p class="lede">
+          So I build the layer underneath: an inference engine with its own KV cache and batching, a container runtime
+          from Linux namespaces, an AI coding agent of my own. Physics taught me to distrust a result I can't reproduce,
+          and that habit runs through all of this work.
+        </p>
+        <ol class="principles">
+          {principles.map(([t, d], i) => (
+            <li><span class="n mono">{String(i + 1).padStart(2, "0")}</span><div><h3>{t}</h3><p>{d}</p></div></li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="side">
+        <figure>
+          <img src="/img/amit.webp" width="560" height="700" alt="Amit Kumar Verma" loading="lazy" decoding="async" />
+        </figure>
+        <h3 class="small mono">Education</h3>
+        <ul class="edu">
+          {education.map((e) => (
+            <li>
+              <span class="when mono">{e.when}</span>
+              <div><strong>{e.what}</strong><span>{e.where} · {e.note}</span></div>
+            </li>
+          ))}
+        </ul>
+        <h3 class="small mono">Certificates</h3>
+        <ul class="certs">
+          {certificates.map((c) => <li><a href={c.url}>{c.name}</a> <span aria-hidden="true">↗</span></li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cols { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: clamp(40px, 7vw, 96px); }
+  .lede { margin-bottom: 40px; }
+  .principles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 28px 36px; }
+  .principles li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; }
+  .n { color: var(--amber); font-size: 13px; padding-top: 3px; }
+  .principles h3 { font: 500 17px/1.3 var(--sans); margin-bottom: 6px; letter-spacing: -0.01em; }
+  .principles p { font-size: 15px; color: var(--muted); margin: 0; }
+  figure { margin: 0 0 36px; border: 1px solid var(--line-2); border-radius: 6px; overflow: hidden; max-width: 340px; }
+  figure img { width: 100%; height: auto; filter: saturate(0.85); }
+  .small { font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); margin: 0 0 14px; font-weight: 500; }
+  .edu { margin-bottom: 32px; }
+  .edu li { display: grid; grid-template-columns: 104px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .when { font-size: 12px; color: var(--faint); padding-top: 3px; white-space: nowrap; }
+  .edu strong { display: block; color: var(--ink); font-weight: 500; }
+  .edu span { color: var(--muted); font-size: 14px; }
+  .certs li { font-size: 15px; padding: 4px 0; color: var(--faint); }
+  @media (max-width: 880px) { .cols, .principles { grid-template-columns: 1fr; } }
+</style>
