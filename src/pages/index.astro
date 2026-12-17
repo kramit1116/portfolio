@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Work from "../components/Work.astro";
+import About from "../components/About.astro";
+import Contact from "../components/Contact.astro";
+import { typingSpeed } from "../data/site";
+const { wpm } = await typingSpeed();
+---
+<Base>
+  <Hero wpm={wpm} />
+  <Work />
+  <About />
+  <Contact />
+</Base>
