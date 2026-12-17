@@ -1,0 +1,31 @@
+---
+import Mark from "./Mark.astro";
+const home = Astro.url.pathname === "/";
+const at = (hash: string) => (home ? hash : `/${hash}`);
+const nav = [
+  { href: at("#work"), label: "work" },
+  { href: "/results", label: "results" },
+  { href: at("#about"), label: "about" },
+  { href: at("#contact"), label: "contact" },
+];
+---
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Amit Kumar Verma, home">
+      <Mark size={26} />
+      <span>kramit1116</span>
+    </a>
+    <nav aria-label="Main">
+      {nav.map((n) => <a href={n.href} aria-current={Astro.url.pathname.startsWith(n.href) && n.href !== "/" ? "page" : undefined}>{n.label}</a>)}
+    </nav>
+  </div>
+</header>
+<style>
+  .top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent); border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 500 14px/1 var(--mono); color: var(--ink); }
+  nav { display: flex; gap: clamp(14px, 3vw, 28px); }
+  nav a { font: 400 14px/1 var(--mono); color: var(--muted); text-decoration: none; padding: 6px 0; }
+  nav a:hover, nav a[aria-current="page"] { color: var(--amber); }
+  @media (max-width: 520px) { .brand span { display: none; } }
+</style>
