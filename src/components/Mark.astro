@@ -16,12 +16,12 @@ const layers = [
       style={`--d:${i * 0.7}s`} />
   ))}
   {labels && layers.map((l) => (
-    <text x="50" y={l.y + 4.6} text-anchor="middle">{l.name}</text>
+    <text x="50" y={l.y + 5.2} text-anchor="middle">{l.name}</text>
   ))}
 </svg>
 <style>
   .mark { overflow: visible; }
-  text { font: 400 2.6px var(--mono); fill: var(--faint); letter-spacing: 0.08em; text-transform: uppercase; }
+  text { font: 500 3.4px var(--mono); fill: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
   .animate rect { animation: pulse 4.8s ease-in-out infinite; animation-delay: var(--d); }
   @keyframes pulse { 0%, 100% { stroke-opacity: 0.5; } 50% { stroke-opacity: 1; } }
 </style>
