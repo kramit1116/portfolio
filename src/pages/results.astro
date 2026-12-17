@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+import Filters from "../components/Filters.astro";
+import { projects, sourceUrl } from "../data/projects";
+import type { Area } from "../data/site";
+const rows = projects.flatMap((p) => p.results.map((r) => ({ p, r })));
+const count = (a: Area) => rows.filter((x) => x.p.area === a).length;
+---
+<Base title="Results index — Amit Kumar Verma" description={`All ${rows.length} measured results across ${projects.length} projects, each linked to the file that produced it.`}>
+  <div class="wrap page">
+    <p class="label"><b>§ R</b> Results index</p>
+    <h1 class="h2">{rows.length} measurements, each with its receipt.</h1>
+    <p class="lede">
+      Rows link to the results file behind each number. Conditions matter: most runs are on one machine or synthetic data, and each project's datasheet says what that means.
+    </p>
+    <Filters name="results" counts={{ "llm-ai": count("llm-ai"), "ml-systems": count("ml-systems"), "full-stack": count("full-stack") }} />
+    <div class="scroll-x">
+      <table class="table">
+        <thead><tr><th>Project</th><th>Measurement</th><th>Result</th><th>Against</th><th>Source</th></tr></thead>
+        <tbody data-filter-target="results">
+          {rows.map(({ p, r }) => (
+            <tr data-area={p.area}>
+              <td><a class="proj mono" href={`/work/${p.slug}`}>{p.name}</a></td>
+              <td>{r.label}<span class="cond">{r.condition}</span></td>
+              <td class="num">{r.value}</td>
+              <td>{r.baseline ?? "—"}</td>
+              <td>{r.source ? <a class="src" href={sourceUrl(p, r.source)}>{r.source.split("/").pop()} ↗</a> : <span class="src">README</span>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</Base>
+<style>
+  .page { padding-top: clamp(40px, 6vw, 72px); }
+  .lede { margin-bottom: 36px; }
+  .proj { font-size: 14px; color: var(--ink); text-decoration: none; white-space: nowrap; }
+  .proj:hover { color: var(--amber); }
+  .table { min-width: 860px; }
+</style>
