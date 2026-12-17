@@ -1,0 +1,138 @@
+---
+import Base from "../../layouts/Base.astro";
+import { projects, pad, sourceUrl, type Project } from "../../data/projects";
+import { areas } from "../../data/site";
+
+export function getStaticPaths() {
+  return projects.map((p) => ({ params: { slug: p.slug }, props: { p } }));
+}
+const { p } = Astro.props as { p: Project };
+const i = projects.indexOf(p);
+const prev = projects[(i - 1 + projects.length) % projects.length];
+const next = projects[(i + 1) % projects.length];
+const key = [p.results[p.headline], ...p.results.filter((_, j) => j !== p.headline)].slice(0, 3);
+---
+<Base title={`${p.name} — ${p.tagline}`} description={p.summary} image={`/og/${p.slug}.png`}>
+  <article class="wrap sheet">
+    <a class="back mono" href="/#work">← all work</a>
+
+    <header>
+      <p class="label"><b>§ {pad(p.index)} / {pad(projects.length)}</b> {areas[p.area]}</p>
+      <h1 class="mono">{p.name}</h1>
+      <p class="tagline">{p.tagline}</p>
+      <div class="links">
+        <a class="btn primary" href={p.repo}>Code on GitHub <span aria-hidden="true">↗</span></a>
+        <a class="btn" href={`${p.repo}/tree/main/results`}>Results files <span aria-hidden="true">↗</span></a>
+        {p.links.map((l) => <a class="btn" href={l.url}>{l.label} <span aria-hidden="true">↗</span></a>)}
+      </div>
+    </header>
+
+    <ul class="key">
+      {key.map((r) => (
+        <li>
+          <span class="fig big">{r.value}</span>
+          <span class="what">{r.label}</span>
+          {r.baseline && <span class="vs">against {r.baseline}</span>}
+          {r.source && <a class="src" href={sourceUrl(p, r.source)}>{r.source} ↗</a>}
+        </li>
+      ))}
+    </ul>
+
+    <div class="two">
+      <section aria-labelledby="s-what">
+        <h2 id="s-what" class="sub mono">What it is</h2>
+        <p class="summary">{p.summary}</p>
+      </section>
+      <section aria-labelledby="s-does">
+        <h2 id="s-does" class="sub mono">What it does</h2>
+        <ul class="bullets">{p.what.map((w) => <li>{w}</li>)}</ul>
+      </section>
+    </div>
+
+    {p.diagram && (
+      <section aria-labelledby="s-arch">
+        <h2 id="s-arch" class="sub mono">Architecture</h2>
+        <pre class="diagram" tabindex="0" aria-label={`Architecture of ${p.name}`}>{p.diagram}</pre>
+      </section>
+    )}
+
+    <section aria-labelledby="s-res">
+      <h2 id="s-res" class="sub mono">Measured</h2>
+      <div class="scroll-x">
+        <table class="table">
+          <thead><tr><th>Measurement</th><th>Result</th><th>Against</th><th>Source</th></tr></thead>
+          <tbody>
+            {p.results.map((r) => (
+              <tr>
+                <td>{r.label}<span class="cond">{r.condition}</span></td>
+                <td class="num">{r.value}</td>
+                <td>{r.baseline ?? "—"}</td>
+                <td>{r.source ? <a class="src" href={sourceUrl(p, r.source)}>{r.source.split("/").pop()} ↗</a> : <span class="src">README</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="two">
+      <section aria-labelledby="s-lim">
+        <h2 id="s-lim" class="sub mono">Limits, stated plainly</h2>
+        <ul class="bullets limits">{p.limits.map((l) => <li>{l}</li>)}</ul>
+      </section>
+      <section aria-labelledby="s-stack">
+        <h2 id="s-stack" class="sub mono">Built with</h2>
+        <ul class="stack">{p.stack.map((s) => <li class="tag">{s}</li>)}</ul>
+        <p class="period mono">{p.period} · <a href={`${p.repo}/commits/main`}>commit history ↗</a></p>
+      </section>
+    </div>
+
+    <nav class="pager" aria-label="More projects">
+      <a href={`/work/${prev.slug}`}><span class="mono">← {pad(prev.index)}</span>{prev.name}</a>
+      <a href={`/work/${next.slug}`} class="r"><span class="mono">{pad(next.index)} →</span>{next.name}</a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .sheet { padding-top: clamp(32px, 5vw, 56px); }
+  .back { font-size: 13px; color: var(--faint); text-decoration: none; display: inline-block; margin-bottom: 40px; }
+  .back:hover { color: var(--amber); }
+  h1 { font-size: clamp(32px, 5.4vw, 60px); letter-spacing: -0.03em; margin-bottom: 16px; word-break: break-word; }
+  .tagline { font-size: clamp(18px, 2vw, 22px); color: var(--ink-2); max-width: 46ch; margin-bottom: 28px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  .key { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 56px 0 72px; border-block: 1px solid var(--line-2); }
+  .key li { display: flex; flex-direction: column; gap: 6px; padding: 28px 24px 28px 0; }
+  .key li + li { padding-left: 24px; border-left: 1px solid var(--line); }
+  .big { font-size: clamp(26px, 3.4vw, 40px); line-height: 1.1; white-space: normal; }
+  .what { color: var(--ink-2); font-size: 15px; line-height: 1.45; }
+  .vs { color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .key .src { margin-top: 6px; white-space: normal; word-break: break-all; line-height: 1.4; }
+
+  section { padding: 0; margin-bottom: 64px; }
+  .sub { font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); margin-bottom: 18px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(32px, 6vw, 72px); }
+  .summary { font-size: 18px; color: var(--ink-2); }
+  .bullets li { position: relative; padding: 9px 0 9px 22px; border-top: 1px solid var(--line); font-size: 15.5px; color: var(--ink-2); }
+  .bullets li::before { content: "▸"; position: absolute; left: 0; color: var(--teal); font-size: 12px; top: 12px; }
+  .limits li::before { content: "!"; color: var(--amber); font-family: var(--mono); font-size: 13px; top: 10px; }
+  .diagram {
+    margin: 0; padding: 24px; background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 6px;
+    overflow-x: auto; font-size: 13px; line-height: 1.5; color: var(--ink-2);
+  }
+  .stack { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .period { font-size: 13px; color: var(--faint); }
+
+  .pager { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line-2); }
+  .pager a { display: flex; flex-direction: column; gap: 6px; padding: 24px 0; text-decoration: none; font: 500 18px/1.3 var(--mono); color: var(--ink); }
+  .pager a span { font-size: 12px; color: var(--faint); font-weight: 400; }
+  .pager a:hover span { color: var(--amber); }
+  .pager .r { text-align: right; align-items: flex-end; }
+
+  @media (max-width: 820px) {
+    .key { grid-template-columns: 1fr; }
+    .key li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+    .two { grid-template-columns: 1fr; }
+  }
+</style>
