@@ -1,0 +1,70 @@
+{
+  "slug": "realtime-fraud-detection",
+  "name": "realtime-fraud-detection",
+  "area": "ml-systems",
+  "tagline": "Real-time card fraud scoring on a Kafka stream, with drift monitoring, retraining and safe model releases.",
+  "summary": "Fraud patterns change, so a model that scores payments also needs monitoring, retraining and a safe way to ship a new version. This project builds that whole loop on simulated card payments: streaming features, exactly-once processing, a LightGBM model, an analyst queue, and shadow and canary releases with automatic rollback. The data is synthetic, so the results show how the system behaves, not how it would do on real cards.",
+  "what": [
+    "Computes per-card and per-merchant features in the stream, with the same functions used offline for training.",
+    "Exactly-once decisions with Quix Streams and Kafka transactions; a test kills the processor and checks one decision per payment.",
+    "LightGBM with isotonic calibration, a threshold chosen by cost under an alert budget, tracked in MLflow.",
+    "Drift and delayed-label monitoring, a retrain trigger, shadow and canary releases, automatic rollback, an audit trail.",
+    "Analyst queue sorted by expected loss, with reasons in plain words, working without JavaScript."
+  ],
+  "results": [
+    {
+      "label": "PR-AUC on the test period",
+      "value": "0.81 (0.76 to 0.85)",
+      "baseline": "0.19 (0.14 to 0.23) for the tuned rules baseline",
+      "condition": "Synthetic data, 84,738 test payments, time split, 95% bootstrap by card",
+      "source": "results/train_baseline.json"
+    },
+    {
+      "label": "Loss, USD (missed fraud plus 5 USD per alert)",
+      "value": "24,806 (19,764 to 31,662)",
+      "baseline": "46,888 (38,262 to 56,872) for the rules baseline",
+      "condition": "Synthetic data, same test period, 0.5% alert budget",
+      "source": "results/train_baseline.json"
+    },
+    {
+      "label": "Throughput, exactly-once, 1 s commit interval",
+      "value": "3,012",
+      "baseline": "2,938 events per second at-least-once; differences are within run noise",
+      "condition": "One processor, one partition, 87,022 payments, 4 vCPU shared with Kafka",
+      "source": "results/bench_stream_2026-12-14_throughput.json"
+    },
+    {
+      "label": "Latency p50 / p95 / p99, exactly-once, 0.2 s commit",
+      "value": "114 / 209 / 219 ms",
+      "baseline": "530 / 995 / 1,236 ms with a 1 s commit interval",
+      "condition": "300 events per second, producer timestamp to read_committed consumer",
+      "source": "results/bench_stream_2026-12-14_latency.json"
+    },
+    {
+      "label": "Loss after the drift event, with the release process",
+      "value": "171,122 USD",
+      "baseline": "396,311 USD if the model was never retrained",
+      "condition": "80 simulated days, fraud mix changes on day 36",
+      "source": "results/scenario_2026-12-14.json"
+    }
+  ],
+  "headline": 0,
+  "limits": [
+    "Synthetic data only; real fraud is harder, so results do not predict performance on real cards.",
+    "In the compose stack nothing starts a retrain automatically yet; the scenario run replays the release policy offline.",
+    "One broker, one processor, and one partition for the merchant stage. No authentication on the UI or metrics endpoints."
+  ],
+  "stack": [
+    "Python",
+    "Kafka",
+    "Quix Streams",
+    "LightGBM",
+    "MLflow",
+    "PostgreSQL",
+    "FastAPI",
+    "Prometheus and Grafana"
+  ],
+  "diagram": " simulator --> events (1 partition: payments and chargeback reports in arrival order)\n                  |\n                  v  Quix Streams, exactly-once\n        stage 1  merchant features (state per merchant)\n                  |  re-keyed by card\n        stage 2  card features -> router (champion / canary / shadow) -> decision\n                  |                                                       |\n                  +--> late-events topic                       decisions topic\n                                                                          |\n   Postgres <-- sink (read_committed, upsert by payment_id) <-------------+\n   decisions, labels, release_audit\n        |            |\n        |            +--> monitor: PSI, alert rate, matured recall --> Prometheus --> Grafana\n        v\n   analyst UI (FastAPI, server-rendered)\n\n   offline: replay(log) -> same feature functions -> training set -> LightGBM -> MLflow registry",
+  "links": [],
+  "period": "Dec 2026"
+}

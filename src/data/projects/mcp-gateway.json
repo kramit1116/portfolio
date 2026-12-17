@@ -1,0 +1,70 @@
+{
+  "slug": "mcp-gateway",
+  "name": "mcp-gateway",
+  "area": "llm-ai",
+  "tagline": "A gateway between AI agents and MCP tool servers that decides each tool call, holds credentials and logs it.",
+  "summary": "An agent that calls tools can be misled into doing harm. mcpgw sits between agents and MCP tool servers and decides, per call, who may use which tool with which arguments, denying by default. It keeps upstream credentials, asks a person before risky calls, pins tool definitions, and writes every decision to a signed hash-chained audit log. It was tested against 15 scripted attack scenarios and its added latency was measured.",
+  "what": [
+    "Deny-by-default YAML policy on user, agent, tool and arguments, with values normalised first so encoded paths do not slip past.",
+    "Approvals bound to the hash of the exact arguments, usable once; OAuth 2.1 resource server with short-lived JWTs.",
+    "Credentials stay at the gateway and are redacted in both directions; tool pinning hides changed tools until approved.",
+    "Audit log in SQLite with Ed25519-signed hash chain and a verifier CLI; a call is refused if the log cannot be written.",
+    "Admin UI for live calls, approvals and a policy tester, plus metrics and health endpoints."
+  ],
+  "results": [
+    {
+      "label": "Scripted attack scenarios stopped",
+      "value": "13 of 15",
+      "baseline": null,
+      "condition": "script that obeys any instruction; 2 documented as not stopped",
+      "source": "results/attacks.json"
+    },
+    {
+      "label": "Ordinary calls blocked by the suite's policy",
+      "value": "0 of 100",
+      "baseline": null,
+      "condition": "benign run of the attack suite",
+      "source": "results/attacks.json"
+    },
+    {
+      "label": "Latency added per call at p50",
+      "value": "6.5 ms",
+      "baseline": "p50 2.2 ms direct",
+      "condition": "300 sequential echo calls, 4 CPUs, Python 3.13, one machine",
+      "source": "results/latency.json"
+    },
+    {
+      "label": "Throughput with 8 concurrent clients",
+      "value": "140 calls/s",
+      "baseline": "742 calls/s direct",
+      "condition": "8 s run, client, gateway and upstream on one machine",
+      "source": "results/latency.json"
+    },
+    {
+      "label": "Automated tests in make check",
+      "value": "195 tests",
+      "baseline": null,
+      "condition": "unit, SDK client end to end, OAuth, attack suite",
+      "source": null
+    }
+  ],
+  "headline": 0,
+  "limits": [
+    "One gateway instance: approvals, rate-limit counters and one-time token ids are in memory and lost on restart.",
+    "One shared admin token; the approver is recorded as admin, not a person.",
+    "Only tools are proxied, not resources, prompts or sampling; injected text still reaches the model and data can leave through an allowed channel."
+  ],
+  "stack": [
+    "Python",
+    "MCP SDK",
+    "Starlette",
+    "SQLite",
+    "PyJWT",
+    "Jinja2",
+    "Docker",
+    "pytest"
+  ],
+  "diagram": "agent (MCP client) --HTTP--> gateway front end (Starlette, SDK server)\n                              | auth: JWT (issuer key, audience, expiry, scope, revocation, one-time ids)\n                              | tools/list: merge upstreams, namespace, hide unpinned or changed tools\n                              | tools/call: policy -> approval -> dry-run -> limits\n                              |              -> redact request -> forward -> redact response\n                              v\n                        upstream connector (SDK clients; stdio or streamable HTTP; credentials)\naudit chain (SQLite, hash chain, signed checkpoints) <- decision before, outcome after, every call\nadmin UI (Starlette + Jinja): live calls, approvals, policy tester, pins; /metrics /healthz /readyz",
+  "links": [],
+  "period": "Dec 2026"
+}

@@ -1,0 +1,63 @@
+{
+  "slug": "job-market-radar",
+  "name": "job-market-radar",
+  "area": "full-stack",
+  "tagline": "Skill trends from public job postings that allow automated use, with search and a private CV skill-gap view.",
+  "summary": "This collects postings from Hacker News and the public Greenhouse, Lever and Ashby APIs, removes duplicates, extracts skills, seniority and location, and serves trends, co-occurrence, hybrid search and a CV skill-gap view that runs in the browser. Each processor was scored on hand-written guidelines and a labelled sample, and the README separates first-pass numbers from ones measured after fixing errors on the same sample.",
+  "what": [
+    "Adapters for Hacker News, Greenhouse, Lever and Ashby with a polite client and schema-change events",
+    "Versioned processors for skills, seniority, location and MinHash duplicate clusters",
+    "Keyword, vector and hybrid search over 4,609 distinct postings from one snapshot",
+    "Skill-gap view that matches a pasted CV in the browser; the CV text appears in no request",
+    "Scheduler that claims jobs with leases, backs off failing sources and runs quality checks"
+  ],
+  "results": [
+    {
+      "label": "Duplicate detection on a holdout drawn after the fix",
+      "value": "precision 1.00",
+      "baseline": "precision 0.45 in the first design",
+      "condition": "56 pairs with Jaccard >= 0.5; recall 0.85",
+      "source": "results/dedup_v3_holdout.json"
+    },
+    {
+      "label": "Skill extraction F1 after fixes (tuned on the same sample)",
+      "value": "0.952",
+      "baseline": "0.917 first pass",
+      "condition": "50 postings, 80 labels, AI-made labels",
+      "source": "results/skills_eval_after_fixes.json"
+    },
+    {
+      "label": "Search nDCG@10, hybrid",
+      "value": "hybrid 0.71",
+      "baseline": "keyword 0.61, vector 0.46",
+      "condition": "24 queries, 428 pooled pairs, title-only grades",
+      "source": "results/search_eval.json"
+    },
+    {
+      "label": "Country accuracy after fixes (tuned on the same sample)",
+      "value": "0.90 (0.82 to 0.98)",
+      "baseline": "0.64 first pass",
+      "condition": "same 50 postings",
+      "source": "results/place_seniority_eval_after_fixes.json"
+    }
+  ],
+  "headline": 2,
+  "limits": [
+    "One snapshot, tech-heavy sources, and 38% of postings have no extracted skill",
+    "All labels were made by an AI model, not a human, so a human check would likely score lower",
+    "The scheduler has only run against fakes in tests, never against the real sources"
+  ],
+  "stack": [
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "pgvector",
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Playwright"
+  ],
+  "diagram": "snapshot / scheduler -> adapters (HN, Greenhouse, Lever, Ashby), polite client, pydantic validation -> schema-change events\n   -> raw_postings (sanitised) -> versioned processors: skills, seniority, location, MinHash duplicate clusters, embeddings\n   -> FastAPI (read-only): trends, co-occurrence, search, sources, taxonomy -> Next.js (CV matched in the browser)",
+  "links": [],
+  "period": "Dec 2026"
+}

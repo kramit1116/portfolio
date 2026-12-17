@@ -1,0 +1,70 @@
+{
+  "slug": "incident-room",
+  "name": "incident-room",
+  "area": "full-stack",
+  "tagline": "Shared live workspace for handling an outage: offline-capable editing, presence, replay and a report.",
+  "summary": "During an outage several people must edit one timeline, notes and tasks at once, even with a bad connection. This app uses Yjs documents synced through three stateless servers behind HAProxy, with every update stored in Postgres before it is broadcast and tenant isolation enforced by row-level security. Convergence, latency and failover were measured with fault injection, and the README says what those tests do not prove.",
+  "what": [
+    "Conflict-free editing of timeline, rich-text notes and tasks with Yjs and TipTap, one document per incident",
+    "Offline-first: edits kept in IndexedDB and merged on reconnect by exchanging state vectors",
+    "Several sync servers share edits through Redis; no sticky sessions",
+    "Multi-tenant Postgres row-level security with viewer, responder, commander and admin roles, plus an audit log",
+    "Replay to any time from the update log; signed alert webhooks; HTML and PDF report export"
+  ],
+  "results": [
+    {
+      "label": "Edits across 20 fault-injected runs, all replicas identical",
+      "value": "4,444 edits",
+      "baseline": null,
+      "condition": "3 servers behind a fault-injecting proxy, 8 clients, 65 server kills",
+      "source": "results/convergence.json"
+    },
+    {
+      "label": "Convergence after faults stopped",
+      "value": "179 ms on average, 505 ms at most",
+      "baseline": null,
+      "condition": "same 20 seeded runs",
+      "source": "results/convergence.json"
+    },
+    {
+      "label": "Edit propagation between two servers",
+      "value": "p50 5.0 ms, p95 7.8 ms",
+      "baseline": null,
+      "condition": "200 probes, no other editors, one 4-CPU machine",
+      "source": "results/propagation.json"
+    },
+    {
+      "label": "Propagation with 100 editors on one server",
+      "value": "p95 227 ms",
+      "baseline": null,
+      "condition": "each editor making two edits a second",
+      "source": "results/capacity.json"
+    },
+    {
+      "label": "Edits lost when a server is killed",
+      "value": "0 edits lost",
+      "baseline": null,
+      "condition": "40 editors on 2 servers, SIGKILL, 5 runs",
+      "source": "results/recovery.json"
+    }
+  ],
+  "headline": 4,
+  "limits": [
+    "No e-mail is sent: an invitation link is shown once to the admin, and sign-up does not verify the address it is bound to",
+    "The load tests do not find the server's limit, and no test runs on more than one machine",
+    "The offline app-shell service worker is not built; screen-reader behaviour of the editor was not tested by hand"
+  ],
+  "stack": [
+    "TypeScript",
+    "Next.js",
+    "React",
+    "Yjs",
+    "TipTap",
+    "PostgreSQL",
+    "Redis",
+    "HAProxy"
+  ],
+  "diagram": " browser (Next.js, Yjs doc per incident, IndexedDB)\n   | HTTPS                               | WebSocket (y-protocols sync + awareness)\n   v                                     v\n Next.js server (auth, tenants,       HAProxy (round robin, health checks, no stickiness)\n invitations, replay, report)            |\n   |                             sync-1   sync-2   sync-3   (Node, TypeScript)\n   |                                  \\      |      /\n   |                                   Redis pub/sub, one channel per incident\n   v                                         |\n Postgres: tenants, memberships, incidents, update log, snapshots, audit, webhook endpoints (row-level security)",
+  "links": [],
+  "period": "Dec 2026"
+}

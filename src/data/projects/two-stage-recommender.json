@@ -1,0 +1,69 @@
+{
+  "slug": "two-stage-recommender",
+  "name": "two-stage-recommender",
+  "area": "ml-systems",
+  "tagline": "Retrieval then ranking for short-video recommendations, tested on random-exposure data.",
+  "summary": "Recommenders are usually judged on logs shaped by the old system. This project uses KuaiRand-Pure, where part of the exposure was random, with day-based splits, bootstrap intervals, baselines built first, point-in-time features and off-policy estimates, plus a serving stack with time budgets. The honest result is that the learned models barely beat popularity.",
+  "what": [
+    "Candidates from a two-tower model with logQ correction (HNSW index), item-item, ALS and popularity, merged by rank fusion.",
+    "LightGBM and a small multi-task neural ranker using point-in-time features.",
+    "Off-policy replay estimates on random-exposure logs, and a position-bias model checked on simulated slates.",
+    "FastAPI serving with a time budget per stage, degraded responses, a cache and an index hot swap with checks."
+  ],
+  "results": [
+    {
+      "label": "Two-tower with logQ, recall@50 on random exposure",
+      "value": "0.0141 (0.0132 to 0.0151)",
+      "baseline": "0.0126 (0.0118 to 0.0135) for popularity",
+      "condition": "KuaiRand-Pure, test_random, 95% bootstrap over users",
+      "source": "results/real/retrieval.json"
+    },
+    {
+      "label": "Best single source, recall@50 end to end",
+      "value": "0.0151 (0.0124 to 0.0178)",
+      "baseline": "0.0134 (0.0109 to 0.0161) for candidates reranked by LightGBM binary",
+      "condition": "3,000 users, test_random, Kaggle CPU",
+      "source": "results/real/ranking.json"
+    },
+    {
+      "label": "HNSW recall against exact search",
+      "value": "0.998",
+      "baseline": "p50 0.10 ms",
+      "condition": "Real 7,583 items, ef=100",
+      "source": "results/real/retrieval.json"
+    },
+    {
+      "label": "HNSW recall on a one-million-item catalogue",
+      "value": "0.954",
+      "baseline": "p50 0.27 ms",
+      "condition": "Synthetic random vectors, 32 dimensions, ef=128",
+      "source": "results/real/index_bench_1m.json"
+    },
+    {
+      "label": "Serving throughput, one thread",
+      "value": "122 requests/s",
+      "baseline": "Four threads in one process were slower (76 requests/s)",
+      "condition": "Synthetic data, single process",
+      "source": "results/serve_bench_synthetic.json"
+    }
+  ],
+  "headline": 0,
+  "limits": [
+    "One dataset, one seed per model, 3,000 evaluation users; the gain over popularity is small and not clearly established.",
+    "Ranking did not improve recall over the candidates, and position bias could not be measured on real data (no slot positions).",
+    "Serving was measured on synthetic data only, in a single process."
+  ],
+  "stack": [
+    "Python",
+    "PyTorch",
+    "LightGBM",
+    "hnswlib",
+    "scikit-learn",
+    "pandas",
+    "FastAPI",
+    "Prometheus"
+  ],
+  "diagram": "request -> cache -> candidates (two-tower + HNSW, item-item, ALS, popularity; rank fusion)\n        -> ranking (LightGBM, point-in-time features) -> rerank/dedupe -> response\n each stage has a time budget; a stage that misses it is skipped and the response is marked degraded\n new users: popularity + category fallback; index hot swap without dropping requests",
+  "links": [],
+  "period": "Dec 2026"
+}

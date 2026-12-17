@@ -1,0 +1,70 @@
+{
+  "slug": "llm-inference-engine",
+  "name": "llm-inference-engine",
+  "area": "llm-ai",
+  "tagline": "A small LLM inference engine written from scratch, adding one serving technique at a time with benchmarks.",
+  "summary": "Shows how LLM serving works by building it: a Llama-family model with its own attention, RoPE, sampler and byte-level BPE tokenizer, with PyTorch used for tensors only. KV cache, continuous batching, paged KV, prefix caching, int8/int4 weights and speculative decoding were added step by step, each with a test that the output does not change and a benchmark of what it buys. An OpenAI-compatible server sits on top. Real-weight checks match transformers, and negative results are reported.",
+  "what": [
+    "Own model code: embedding, RMSNorm, RoPE, grouped-query attention, SwiGLU, sampler and byte-level BPE tokenizer.",
+    "Continuous batching with chunked prefill, paged KV blocks with preemption, and prefix caching.",
+    "Weight-only int8 and int4 quantization, and speculative decoding with exact rejection sampling.",
+    "OpenAI-compatible FastAPI server with SSE streaming, 429 under overload, per-tenant fairness and metrics.",
+    "Every technique is tested to give the same tokens as the step before it; one write-up per technique in docs/."
+  ],
+  "results": [
+    {
+      "label": "KV cache speed-up as the prompt grows from 32 to 512 tokens",
+      "value": "2.8x to 15x",
+      "baseline": "recompute everything",
+      "condition": "SmolLM2-360M shapes, random weights, 4-core CPU",
+      "source": "results/s1_s2_kvcache.json"
+    },
+    {
+      "label": "p50 time to first token with a shared 256-token system prompt",
+      "value": "6.2 s to 0.16 s",
+      "baseline": "prefix cache off",
+      "condition": "87% of prompt tokens from cache; 4-core CPU",
+      "source": "results/s6_prefix_cache.json"
+    },
+    {
+      "label": "Max absolute logit difference against transformers",
+      "value": "5.4e-5",
+      "baseline": "transformers reference",
+      "condition": "SmolLM2-360M real weights, 211 positions, Kaggle CPU, fp32",
+      "source": "results/real_checks_360m.json"
+    },
+    {
+      "label": "p95 time to first token, continuous batching with chunked prefill",
+      "value": "2.7 s to 0.3 s",
+      "baseline": "static batches",
+      "condition": "4 requests/s, 135M shapes, 4-core CPU",
+      "source": "results/s3_s4_batching.json"
+    },
+    {
+      "label": "Online throughput at 1 and 3 requests per second",
+      "value": "25.2 and 44.6 tok/s",
+      "baseline": "15.4 and 17.3 tok/s (one request at a time)",
+      "condition": "one Poisson trace, same client, 4-core CPU, random weights",
+      "source": "results/cpu_online_vs_transformers.json"
+    }
+  ],
+  "headline": 1,
+  "limits": [
+    "Not fast: no custom kernels. Quantized decoding is slower on CPU and speculative decoding was slower than the target alone.",
+    "The GPU comparison with vLLM was not obtained; vLLM would not start on the Kaggle T4.",
+    "Llama-architecture models only, one engine thread; speed numbers are mostly single runs on one 4-core machine with random weights."
+  ],
+  "stack": [
+    "Python",
+    "PyTorch",
+    "FastAPI",
+    "safetensors",
+    "tokenizers",
+    "Prometheus",
+    "Docker",
+    "pytest"
+  ],
+  "diagram": " OpenAI-compatible HTTP server (FastAPI, SSE streaming)             src/llmengine/server/app.py\n   | admission: queue limits (429), per-tenant deficit round-robin, cancel on disconnect   scheduler.py\n   v\n engine thread: continuous batching, chunked prefill, preemption   src/llmengine/batching.py\n   |    block manager: paged KV blocks, ref counts, prefix hash chain, LRU          kvcache.py\n   v\n model: embedding, RMSNorm, RoPE, GQA attention over a cache, SwiGLU, tied head     model.py layers.py\n   +-- sampler (temperature, top-k, top-p, per-request seeds)                       sampler.py\n   +-- tokenizer (own byte-level BPE), incremental detokenizer, chat template       tokenizer.py chat.py\n   +-- weight-only int8 / int4 (quant.py), speculative decoding (speculative.py)",
+  "links": [],
+  "period": "Dec 2026"
+}

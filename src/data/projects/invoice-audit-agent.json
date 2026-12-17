@@ -1,0 +1,70 @@
+{
+  "slug": "invoice-audit-agent",
+  "name": "invoice-audit-agent",
+  "area": "llm-ai",
+  "tagline": "Reads supplier invoices, checks them against orders and GST rules, and lists each problem with its source.",
+  "summary": "Companies pay supplier invoices that may have wrong arithmetic, wrong tax, duplicates or no matching order. This reads a PDF or scan, compares it with purchase orders, goods receipts and earlier invoices, and lists each problem with the text or record behind it, then waits for a person to decide. The model only reads the page; plain code does all arithmetic and matching, with money kept as integer paise. It was tested on 150 synthetic invoices with page layouts the readers were not built on, and the weak results are reported as they are.",
+  "what": [
+    "Reads PDFs and scans: text layer first, Tesseract OCR when there is none, with limits on size, pages and pixels.",
+    "Pluggable reader: rules only, a local llama.cpp model, a cascade of both, or an optional Claude provider that is off by default.",
+    "Audit rules as pure functions: GSTIN check digit, tax rate by date, arithmetic, duplicates, three-way match, price and quantity variance.",
+    "LangGraph workflow with Postgres checkpoints, leased jobs and retries; a test kills the worker at every step and checks it resumes.",
+    "Review UI with source highlights, approve/reject/correct, an append-only audit log, and a read-only MCP server."
+  ],
+  "results": [
+    {
+      "label": "Injected errors found, Claude Haiku 5.5 reader",
+      "value": "98.0%",
+      "baseline": "14.7% (rules only)",
+      "condition": "150 synthetic test invoices, unseen layouts, one run",
+      "source": "results/test-claude.json"
+    },
+    {
+      "label": "False alarms per 100 clean invoices, Claude Haiku 5.5",
+      "value": "6.7",
+      "baseline": "150.0 (rules only)",
+      "condition": "150 synthetic test invoices, one run",
+      "source": "results/test-claude.json"
+    },
+    {
+      "label": "Money at risk found, Claude Haiku 5.5",
+      "value": "99.7%",
+      "baseline": "32.8% (rules only)",
+      "condition": "150 synthetic test invoices, one run",
+      "source": "results/test-claude.json"
+    },
+    {
+      "label": "Errors found, local Qwen3.5-2B 4-bit reader",
+      "value": "83.3%",
+      "baseline": "98.0% (Claude Haiku 5.5)",
+      "condition": "150 synthetic test invoices; only 42.3% of its findings were right",
+      "source": "results/test-local.json"
+    },
+    {
+      "label": "Model API cost for the 150-invoice Claude run",
+      "value": "0.08 USD",
+      "baseline": null,
+      "condition": "183 calls at the price the tool assumes",
+      "source": "results/test-claude.json"
+    }
+  ],
+  "headline": 0,
+  "limits": [
+    "Synthetic invoices only; real paper has stamps, handwriting and folds this data does not have.",
+    "The local 2B model reads only 8 of 150 unseen-layout invoices without a mistake and raises false alarms on 85 of every 100 clean ones.",
+    "Model results are one run each with one prompt version; GST rate table covers about 30 headings and is not tax advice."
+  ],
+  "stack": [
+    "Python",
+    "FastAPI",
+    "LangGraph",
+    "PostgreSQL",
+    "Next.js",
+    "React",
+    "Tesseract",
+    "llama.cpp"
+  ],
+  "diagram": " browser --> Next.js --> FastAPI --> Postgres <-- worker (LangGraph)\n                             |           ^             |\n                             SSE <-- LISTEN/NOTIFY     +--> pdfium / Tesseract\n                                         ^             +--> llama.cpp server (optional)\n MCP client --> MCP server --- read-only database role",
+  "links": [],
+  "period": "Dec 2026"
+}

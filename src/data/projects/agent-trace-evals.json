@@ -1,0 +1,70 @@
+{
+  "slug": "agent-trace-evals",
+  "name": "agent-trace-evals",
+  "area": "llm-ai",
+  "tagline": "Self-hosted store for AI agent traces, with evaluations and a release gate that blocks a worse version.",
+  "summary": "Teams shipping AI agents need to see what an agent did and know whether a new version is worse. This is an OTLP ingest service, a ClickHouse and Postgres store, an evaluation runner and a paired-comparison gate that fails a release only when it is worse by more than a chosen margin and the data supports it. The ingest, gate and storage choices were measured, and the README reports where the measurements are weak.",
+  "what": [
+    "OTLP/HTTP ingest with per-project keys, redaction, a bounded queue and acknowledgement only after the commit",
+    "Spans in ClickHouse; projects, datasets, runs and labels in Postgres, split chosen by a 10-million-span comparison",
+    "Code and judge evaluators on versioned datasets, with Wilson and bootstrap intervals",
+    "Release gate with Holm correction and exit codes 0, 1 and 2 (pass, fail, refused), also as a GitHub Action",
+    "Web UI with span tree, timeline, cost, run comparison and labelling; Python and TypeScript SDKs"
+  ],
+  "results": [
+    {
+      "label": "Data loss when ingest is killed",
+      "value": "68,400 spans acknowledged, 0 lost",
+      "baseline": null,
+      "condition": "20 SIGKILLs under load, 4 vCPU VM, synthetic data",
+      "source": "results/kill-2026-12-14.json"
+    },
+    {
+      "label": "Ingest throughput",
+      "value": "11,489 spans/s",
+      "baseline": null,
+      "condition": "8 clients, 200-span batches, 0 refused; client shares the machine",
+      "source": "results/load-2026-12-14.json"
+    },
+    {
+      "label": "Trace list latency, about 345,000 spans",
+      "value": "87 / 135 ms",
+      "baseline": null,
+      "condition": "p50 / p95 through the API",
+      "source": "results/load-2026-12-14.json"
+    },
+    {
+      "label": "Gate false-alarm rate (A/A)",
+      "value": "5.0% / 4.5% / 2.0%",
+      "baseline": "alpha 5%",
+      "condition": "100 / 300 / 1000 items, margin 0",
+      "source": "results/gate-power-2026-12-14.json"
+    },
+    {
+      "label": "Gate power for a 5-point drop",
+      "value": "20% / 44% / 91%",
+      "baseline": null,
+      "condition": "100 / 300 / 1000 items, margin 0",
+      "source": "results/gate-power-2026-12-14.json"
+    }
+  ],
+  "headline": 0,
+  "limits": [
+    "Judge agreement with human labels is pending; the only agreement number is against ground truth on an easy rubric",
+    "Attribute and text search over spans is a scan: 2.5 s p50 at 10 million spans",
+    "One ingest process; no authentication beyond keys; no multi-tenant isolation tests beyond project scoping"
+  ],
+  "stack": [
+    "Python",
+    "FastAPI",
+    "ClickHouse",
+    "PostgreSQL",
+    "OpenTelemetry",
+    "TypeScript",
+    "Docker Compose",
+    "Playwright"
+  ],
+  "diagram": "agent + SDK --OTLP--> ingest --queue--> batch writer --> ClickHouse (spans)\n                          |                                  ^\n                          +-- keys ---> Postgres <-- API <---+--- web UI\n                                        (datasets, runs,      ^\n                                         labels, keys)        +-- ate gate / GitHub Action",
+  "links": [],
+  "period": "Dec 2026"
+}

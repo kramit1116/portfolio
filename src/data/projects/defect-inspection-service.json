@@ -1,0 +1,68 @@
+{
+  "slug": "defect-inspection-service",
+  "name": "defect-inspection-service",
+  "area": "ml-systems",
+  "tagline": "CPU service for defect segmentation with model releases, drift monitoring and a labelling loop.",
+  "summary": "A segmentation model is only useful if it can be served, updated and watched. This service runs a MobileNetV3 U-Net, distilled from a larger SegFormer ensemble, on CPU through ONNX Runtime, with dynamic batching, shadow and canary releases, rollback, drift alerts and a screen for labelling uncertain images. The student keeps about 92% of the teacher's score and is weaker on every class, which the README reports plainly.",
+  "what": [
+    "Validates input by magic bytes, size and pixel limit, then batches requests for ONNX Runtime on CPU.",
+    "Model versions are immutable directories; the service refuses a file whose SHA-256 differs from the manifest.",
+    "Shadow and canary releases by request-id hash, an automatic rollback rule and an audit log.",
+    "Drift monitoring with PSI on input and output statistics, with Prometheus alert rules.",
+    "Uncertain images go to a labelling page; corrections are saved as content-hashed dataset snapshots."
+  ],
+  "results": [
+    {
+      "label": "Micro score of the served student (distilled)",
+      "value": "0.721",
+      "baseline": "0.786 for the teacher; 0.467 for a student trained on ground truth only",
+      "condition": "Kaggle T4 run, 1,708 held-out validation images, seed 42, thresholds tuned on one fold and scored on the other",
+      "source": "results/real/distill_full_logits_2026-12-16.json"
+    },
+    {
+      "label": "Service throughput, batch 8, concurrency 8",
+      "value": "22.1 images/s",
+      "baseline": "19.5 images/s with no batching",
+      "condition": "4-vCPU container, load generator on the same machine, 40 s, synthetic 800x128 PNGs",
+      "source": "results/real/load_student2_threads4_b8_c8.json"
+    },
+    {
+      "label": "Latency p50 / p95, one client, batch 8",
+      "value": "61 / 77 ms",
+      "baseline": null,
+      "condition": "Same container, ORT_THREADS=4, FP32",
+      "source": "results/real/load_student2_threads4_b8_c1.json"
+    },
+    {
+      "label": "Requests answered during the autoscaling test",
+      "value": "1,106",
+      "baseline": "KEDA asked for 5 replicas; 3 became ready, 2 stayed Pending",
+      "condition": "kind cluster in CI, 64 concurrent clients for 90 s, demo model only",
+      "source": "results/kind_load_2026-12-15.json"
+    }
+  ],
+  "headline": 0,
+  "limits": [
+    "The student is worse than the teacher on every class; classes a and b are rare and weak for both. INT8 lost too much accuracy to use.",
+    "Autoscaling was tested on kind with the demo model only; the real model's memory and CPU needs there are not measured.",
+    "No real users or production traffic; one process per pod, and the review queue and release state are small and single-tenant."
+  ],
+  "stack": [
+    "Python",
+    "ONNX Runtime",
+    "FastAPI",
+    "PostgreSQL",
+    "Prometheus and Grafana",
+    "Kubernetes and KEDA",
+    "TypeScript",
+    "PyTorch"
+  ],
+  "diagram": " client --POST /v1/inspect--> input checks --> router --> primary  (answer returned)\n                                                  |  --> canary   (answer returned for a share of ids)\n                                                  |  --> shadow   (compared, never returned)\n                                                  v\n                                  batcher --> ONNX Runtime (CPU) --> masks as RLE + per-class score\n                                    |\n                                    +--> drift monitor (PSI on input and output statistics) --> /metrics\n                                    +--> uncertain images --> review queue --> labelling UI --> dataset snapshot\n Prometheus --> Grafana, alerts;  KEDA scales the api on queue depth",
+  "links": [
+    {
+      "label": "Model on Hugging Face",
+      "url": "https://huggingface.co/kramit1116/defect-inspection-student"
+    }
+  ],
+  "period": "Dec 2026"
+}
