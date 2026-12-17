@@ -30,6 +30,17 @@
       ],
       "destination": "https://kramit1116.me/$1",
       "permanent": true
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "kramit1116-portfolio.vercel.app"
+        }
+      ],
+      "destination": "https://kramit1116.me/$1",
+      "permanent": true
     }
   ]
 }
