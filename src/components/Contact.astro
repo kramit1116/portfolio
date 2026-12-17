@@ -1,0 +1,66 @@
+---
+import { person, profiles } from "../data/site";
+---
+<section id="contact">
+  <div class="wrap">
+    <p class="label"><b>§ 03</b> Contact</p>
+    <h2 class="h2">Hiring for ML, AI or full-stack work? Write to me.</h2>
+    <p class="lede">Email reaches me directly. I'm open to full-time roles.</p>
+
+    <div class="mail">
+      <a class="addr mono" href={`mailto:${person.email}`}>{person.email}</a>
+      <button class="btn copy" type="button" data-copy={person.email}>
+        <span data-idle>Copy address</span><span data-done hidden>Copied</span>
+      </button>
+    </div>
+
+    <ul class="profiles">
+      {profiles.map((p) => (
+        <li>
+          <a href={p.url} rel="me">
+            <span class="name">{p.name}</span>
+            <span class="handle mono">{p.handle}</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-copy]")) {
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? "");
+      } catch {
+        return;
+      }
+      const idle = btn.querySelector<HTMLElement>("[data-idle]")!;
+      const done = btn.querySelector<HTMLElement>("[data-done]")!;
+      idle.hidden = true;
+      done.hidden = false;
+      setTimeout(() => { idle.hidden = false; done.hidden = true; }, 1800);
+    });
+  }
+</script>
+
+<style>
+  .mail { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin: 40px 0 56px; }
+  .addr {
+    font-size: clamp(24px, 4.4vw, 48px); color: var(--amber); text-decoration: none; letter-spacing: -0.02em;
+    border-bottom: 1px solid var(--amber-dim); line-height: 1.2; word-break: break-all;
+  }
+  .addr:hover { border-color: var(--amber); color: var(--amber); }
+  .copy [data-done] { color: var(--teal); }
+  .profiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); border-top: 1px solid var(--line-2); }
+  .profiles a {
+    display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto; gap: 2px 12px;
+    padding: 16px 16px 16px 0; border-bottom: 1px solid var(--line); text-decoration: none;
+  }
+  .profiles a:hover { background: linear-gradient(90deg, var(--bg-2), transparent); }
+  .name { color: var(--ink); font-weight: 500; }
+  .handle { grid-row: 2; font-size: 13px; color: var(--faint); }
+  .arrow { grid-row: 1 / 3; grid-column: 2; align-self: center; color: var(--faint); }
+  .profiles a:hover .arrow { color: var(--amber); }
+</style>
