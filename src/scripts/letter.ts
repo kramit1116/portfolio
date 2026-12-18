@@ -18,6 +18,7 @@ function open() {
   say("");
   dialog.dataset.state = "open";
   dialog.showModal();
+  dialog.focus();
   opened = Date.now();
   // Focusing earlier would scroll to the field while the letter is still moving.
   setTimeout(() => dialog.open && field("name").focus({ preventScroll: true }), still.matches ? 0 : 1150);

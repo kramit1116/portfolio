@@ -4,7 +4,7 @@ import Envelope from "./Envelope.astro";
 /** The letter a visitor writes. Opened by anything with [data-letter], or by visiting #letter. Sent to /api/message. */
 const kinds = ["build a web app", "add AI to something", "fix something", "just say hello"];
 ---
-<dialog class="post" aria-labelledby="letter-title" tabindex="-1" autofocus>
+<dialog class="post" aria-labelledby="letter-title" tabindex="-1">
   <button class="x" type="button" data-close aria-label="Close"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
   <div class="table">
     <div class="sheet-env behind"><Envelope /></div>
@@ -47,7 +47,7 @@ const kinds = ["build a web app", "add AI to something", "fix something", "just 
   .or { margin: 0 0 auto; color: var(--muted); font-size: 15px; text-align: center; }
   .or a { color: var(--ink); }
 
-  .letter { position: relative; z-index: 4; width: min(100%, 680px); padding: 44px 52px 36px; border-radius: 6px; background: #fbfbf8; color: #171717; box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(0 0 0 / 0.08); font-size: 21px; line-height: 1.9; }
+  .letter { position: relative; z-index: 4; width: min(100%, 720px); padding: 44px 52px 36px; border-radius: 6px; background: #fbfbf8; color: #171717; box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(0 0 0 / 0.08); font-size: 21px; line-height: 1.9; }
   .letter p { margin: 0; }
   h2 { font-size: 34px; margin-bottom: 10px; }
   .letter input[type="text"], .letter input[type="email"] { width: 10.5em; max-width: 100%; height: 44px; padding: 0 2px; border: 0; border-bottom: 2px solid #171717; border-radius: 0; background: none; color: #171717; font: 600 1em var(--sans); }
