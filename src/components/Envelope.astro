@@ -1,0 +1,26 @@
+---
+/** The envelope: back, flap and front are separate so a letter can sit between them. */
+---
+<span class="env" aria-hidden="true">
+  <svg class="back" viewBox="0 0 420 270"><rect x="1" y="1" width="418" height="268" rx="14" /></svg>
+  <slot />
+  <svg class="front" viewBox="0 0 420 270"><path d="M1 12 197 152q13 9 26 0L419 12v243a14 14 0 0 1-14 14H15a14 14 0 0 1-14-14z" /></svg>
+  <svg class="flap" viewBox="0 0 420 270"><path d="M15 1h390a14 14 0 0 1 9 25L223 166q-13 9-26 0L6 26A14 14 0 0 1 15 1z" /></svg>
+  <span class="stamp"><svg viewBox="0 0 64 64"><path class="l3" d="M32 32l22 11-22 11-22-11z" /><path class="l2" d="M32 21l22 11-22 11-22-11z" /><path class="l1" d="M32 10l22 11-22 11-22-11z" /></svg></span>
+  <span class="mark"><svg viewBox="0 0 120 64"><g><circle cx="32" cy="32" r="29" /><circle cx="32" cy="32" r="21" /><path d="M64 18c9-6 14 6 23 0s14 6 23 0M66 32c8-6 13 6 22 0s14 6 22 0M64 46c9-6 14 6 23 0s14 6 23 0" /></g><text x="32" y="30" data-day></text><text x="32" y="40" data-year></text></svg></span>
+</span>
+<style is:global>
+  .env { position: relative; display: block; width: 420px; aspect-ratio: 420 / 270; perspective: 1200px; }
+  .env > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; stroke: #171717; stroke-width: 1.5; stroke-linejoin: round; }
+  .env .back { fill: #c94a20; z-index: 0; }
+  .env .front { fill: #ff6b3d; z-index: 3; }
+  .env .flap { fill: #ff8a63; z-index: 4; transform-origin: 50% 0.4%; transition: transform 0.45s var(--ease); }
+  .stamp, .mark { position: absolute; z-index: 5; }
+  .stamp { right: 5%; top: 9%; width: 17%; aspect-ratio: 4 / 5; display: grid; place-items: center; background: #fbfbf8; outline: 3px dotted #ff6b3d; outline-offset: -1.5px; box-shadow: 0 1px 2px rgb(0 0 0 / 0.3); }
+  .stamp svg { width: 82%; }
+  .stamp path { stroke: #fbfbf8; stroke-width: 2; stroke-linejoin: round; }
+  .l1 { fill: var(--apps); } .l2 { fill: var(--ai); } .l3 { fill: var(--hood); }
+  .mark { right: 15%; top: 7%; width: 34%; color: #171717; opacity: 0; }
+  .mark g { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .mark text { font: 700 9px var(--mono); text-anchor: middle; fill: currentColor; }
+</style>

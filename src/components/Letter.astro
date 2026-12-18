@@ -1,0 +1,140 @@
+---
+import { person } from "../data/site";
+import Envelope from "./Envelope.astro";
+/** The letter a visitor writes. Opened by anything with [data-letter], or by visiting #letter. Sent to /api/message. */
+const kinds = ["build a web app", "add AI to something", "fix something", "just say hello"];
+---
+<dialog class="post" aria-labelledby="letter-title" tabindex="-1" autofocus>
+  <button class="x" type="button" data-close aria-label="Close"><svg class="i" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg></button>
+  <div class="table">
+    <div class="sheet-env behind"><Envelope /></div>
+    <div class="sheet-env before"><Envelope /></div>
+    <form class="letter" action="/api/message" method="post">
+      <span class="progress" aria-hidden="true"><svg viewBox="0 0 64 64"><path class="l3" d="M32 32l22 11-22 11-22-11z" /><path class="l2" d="M32 21l22 11-22 11-22-11z" /><path class="l1" d="M32 10l22 11-22 11-22-11z" /></svg></span>
+      <h2 id="letter-title">Hi Amit,</h2>
+      <p>I'm <input name="name" type="text" required maxlength="80" autocomplete="name" placeholder="your name" aria-label="Your name" /> and I'd like to</p>
+      <fieldset>
+        <legend class="vh">What it's about</legend>
+        {kinds.map((k, i) => <label><input type="radio" name="kind" value={k} checked={i === 0} /><span>{k}</span></label>)}
+      </fieldset>
+      <p><label for="idea">Here's what I have in mind:</label></p>
+      <textarea id="idea" name="message" required minlength="10" maxlength="4000" rows="3" placeholder="A few lines is plenty. Links are fine too."></textarea>
+      <p>You can write back to me at <input name="email" type="email" required maxlength="200" autocomplete="email" placeholder="you@example.com" aria-label="Your email" class="wide" /></p>
+      <label class="hp" aria-hidden="true">Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off" /></label>
+      <div class="foot">
+        <p class="note" role="status"></p>
+        <button class="btn solid" type="submit">Send</button>
+      </div>
+    </form>
+    <div class="sent" hidden>
+      <h2 tabindex="-1">Sent. Thank you!</h2>
+      <p>I'll write back to <b data-to></b>.</p>
+      <button class="btn" type="button" data-close>Back to the site</button>
+    </div>
+  </div>
+  <p class="or">Rather use your own email? <a href={`mailto:${person.email}`}>{person.email}</a></p>
+</dialog>
+<script>import "../scripts/letter";</script>
+<style>
+  .post { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 24px 16px; border: 0; overflow: hidden auto; background: var(--bg); color: var(--ink); }
+  .post[open] { display: flex; flex-direction: column; align-items: center; gap: 20px; animation: show 0.25s; }
+  .post::backdrop { background: none; }
+  @keyframes show { from { opacity: 0; } }
+  .x { position: fixed; right: 20px; top: 20px; z-index: 9; width: 44px; height: 44px; padding: 0; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); display: grid; place-items: center; cursor: pointer; }
+  .x:hover { border-color: var(--ink); }
+  .table { flex: none; width: 100%; margin-block: auto 0; display: grid; place-items: center; }
+  .table > * { grid-area: 1 / 1; }
+  .or { margin: 0 0 auto; color: var(--muted); font-size: 15px; text-align: center; }
+  .or a { color: var(--ink); }
+
+  .letter { position: relative; z-index: 4; width: min(100%, 680px); padding: 44px 52px 36px; border-radius: 6px; background: #fbfbf8; color: #171717; box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.45), 0 0 0 1px rgb(0 0 0 / 0.08); font-size: 21px; line-height: 1.9; }
+  .letter p { margin: 0; }
+  h2 { font-size: 34px; margin-bottom: 10px; }
+  .letter input[type="text"], .letter input[type="email"] { width: 10.5em; max-width: 100%; height: 44px; padding: 0 2px; border: 0; border-bottom: 2px solid #171717; border-radius: 0; background: none; color: #171717; font: 600 1em var(--sans); }
+  .letter input.wide { width: 13em; }
+  .letter ::placeholder { color: #6b6b64; font-weight: 400; opacity: 1; }
+  .letter input:focus-visible, .letter textarea:focus-visible { outline: 0; border-color: var(--ai); box-shadow: 0 2px 0 var(--ai); }
+  fieldset { border: 0; margin: 6px 0 12px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  fieldset label { position: relative; cursor: pointer; }
+  fieldset input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  fieldset span { display: flex; align-items: center; min-height: 44px; padding: 0 15px; border-radius: 99px; border: 1.5px solid #c9c9c1; font-size: 15px; font-weight: 500; line-height: 1.2; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+  fieldset label:hover span { border-color: #171717; }
+  fieldset input:checked + span { background: #171717; border-color: #171717; color: #fff; }
+  fieldset input:focus-visible + span { outline: 2px solid var(--ai); outline-offset: 2px; }
+  textarea { display: block; width: 100%; min-height: 112px; max-height: 40vh; margin: 2px 0 10px; padding: 10px 2px; border: 0; border-bottom: 2px solid #171717; border-radius: 0; background: none; color: #171717; font: 400 18px/1.55 var(--sans); resize: none; field-sizing: content; }
+  .hp { position: absolute; left: -9999px; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 22px; }
+  .note { font-size: 15px; line-height: 1.45; color: #5a5a54; }
+  .note[data-bad] { color: #a3230f; }
+  .letter .btn { border-color: #171717; background: #171717; color: #fff; padding: 0 30px; }
+  .letter .btn:hover { background: #3e3e39; }
+  .letter .btn:disabled { opacity: 0.55; cursor: wait; }
+
+  /* The stamp: one layer fills in for each answer */
+  .progress { position: absolute; right: 36px; top: 32px; width: 66px; height: 80px; display: grid; place-items: center; background: #fff; outline: 4px dotted #d6d6cf; outline-offset: -2px; }
+  .progress svg { width: 54px; }
+  .progress path { fill: #fff; stroke: #c9c9c1; stroke-width: 1.5; stroke-linejoin: round; transition: fill 0.35s, stroke 0.35s, transform 0.5s var(--ease); }
+  .letter[data-name] .l1 { fill: var(--apps); stroke: var(--apps); transform: translateY(-3px); }
+  .letter[data-message] .l2 { fill: var(--ai); stroke: var(--ai); }
+  .letter[data-email] .l3 { fill: var(--hood); stroke: var(--hood); transform: translateY(3px); }
+
+  /* Opening: envelope arrives, flap lifts, letter comes out. Sending runs it backwards and adds the postmark. */
+  .sheet-env { width: min(420px, 82vw); pointer-events: none; visibility: hidden; }
+  .sheet-env :global(.env) { width: 100%; }
+  /* Two copies of the envelope with the letter between them: the back and raised flap behind it, the pocket in front. */
+  .behind { z-index: 1; }
+  .before { z-index: 3; }
+  .before :global(.back), .behind :global(.stamp), .behind :global(.mark) { display: none; }
+  .before :global(.flap) { backface-visibility: hidden; }
+  .post[data-state="open"] .sheet-env { animation: env-in 1.15s both; }
+  .post[data-state="open"] .sheet-env :global(.flap) { animation: flap-up 1.15s both; }
+  .post[data-state="open"] .letter { animation: unfold 1.15s both; }
+  .post[data-state="sent"] .sheet-env { visibility: visible; animation: env-back 1s both; }
+  .post[data-state="sent"] .sheet-env :global(.flap) { animation: flap-down 0.4s 0.85s var(--ease) both; }
+  .post[data-state="sent"] .sheet-env :global(.stamp) { animation: thud 0.35s 1.2s var(--ease) both; }
+  .post[data-state="sent"] .sheet-env :global(.mark) { opacity: 0.85; transform: rotate(-9deg); animation: ink 0.3s 1.55s var(--ease) both; }
+  .post[data-state="sent"] .letter { visibility: hidden; animation: fold 1.25s both; }
+  .post[data-state="sent"] .sheet-env { grid-row: 1; }
+  .post[data-state="sent"] .sent { grid-row: 2; margin-top: 36px; animation: rise 0.5s 1.6s var(--ease) both; }
+  .post[data-state="sent"] .or { visibility: hidden; }
+  .sent { text-align: center; }
+  .sent p { margin: 0 0 24px; font-size: 19px; color: var(--ink-2); overflow-wrap: anywhere; }
+  h2:focus, .post:focus { outline: 0; }
+  @keyframes env-in {
+    0% { visibility: visible; opacity: 0; transform: translateY(40px); }
+    18%, 55% { opacity: 1; transform: none; animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); }
+    99% { visibility: visible; opacity: 1; }
+    100% { visibility: hidden; transform: translateY(90vh); }
+  }
+  @keyframes flap-up { 0%, 18% { transform: none; z-index: 4; } 30% { z-index: 1; } 42%, 100% { transform: rotateX(180deg); z-index: 1; } }
+  @keyframes unfold {
+    0%, 20% { visibility: hidden; z-index: 2; transform: scale(0.54, 0.34); }
+    21%, 30% { visibility: visible; z-index: 2; transform: scale(0.54, 0.34); }
+    62% { z-index: 2; transform: translateY(-215px) scale(0.56, 0.42); animation-timing-function: var(--ease); }
+    63% { z-index: 4; }
+    100% { z-index: 4; transform: none; }
+  }
+  @keyframes fold {
+    0% { visibility: visible; z-index: 4; transform: none; }
+    44% { z-index: 4; }
+    45% { z-index: 2; transform: translateY(-215px) scale(0.56, 0.42); }
+    72%, 99% { visibility: visible; z-index: 2; transform: scale(0.54, 0.34); }
+    100% { visibility: hidden; z-index: 2; transform: scale(0.54, 0.34); }
+  }
+  @keyframes env-back { 0% { transform: translateY(90vh); } 45%, 100% { transform: none; } }
+  @keyframes flap-down { from { transform: rotateX(180deg); z-index: 1; } 50% { z-index: 4; } to { transform: none; z-index: 4; } }
+  @keyframes thud { from { opacity: 0; transform: scale(2.2) rotate(8deg); } }
+  @keyframes ink { from { opacity: 0; transform: rotate(-9deg) scale(1.5); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+  @media (max-width: 640px) {
+    .post { padding: 16px 12px; }
+    .letter { padding: 28px 22px 24px; font-size: 18px; }
+    h2 { font-size: 28px; margin-bottom: 18px; }
+    .progress { right: 22px; top: 18px; width: 46px; height: 56px; } .progress svg { width: 40px; }
+    .x { right: 14px; top: 14px; }
+    .letter input[name="name"] { width: 8em; }
+    .letter input.wide { width: 100%; }
+    fieldset span { font-size: 15px; padding: 0 14px; }
+  }
+</style>

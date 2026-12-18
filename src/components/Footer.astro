@@ -1,10 +1,19 @@
 ---
 import { person, social, coding } from "../data/site";
 import Tech from "./Tech.astro";
+import Envelope from "./Envelope.astro";
 const groups = [{ name: "Social", list: social }, { name: "Coding", list: coding }];
 ---
 <footer id="contact" class="wrap">
-  <p class="hello">Say hello</p>
+  <div class="invite">
+    <div>
+      <h2>Want something built?</h2>
+      <p>Tell me what you have in mind. It takes about a minute, and it lands in my inbox.</p>
+      <a class="btn solid" href={`mailto:${person.email}`} data-letter>Write me a letter</a>
+    </div>
+    <button type="button" data-letter aria-label="Open the envelope and write me a letter"><Envelope><span class="peek">Hi Amit,</span></Envelope></button>
+  </div>
+  <p class="hello">Or email me directly</p>
   <a class="mail" href={`mailto:${person.email}`}>{person.email}</a>
   <div class="row">
     {groups.map((g) => (
@@ -19,6 +28,16 @@ const groups = [{ name: "Social", list: social }, { name: "Coding", list: coding
 <style>
   footer { border-top: 1px solid var(--line); padding-block: 64px 48px; }
   p { margin: 0; color: var(--muted); }
+  .invite { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 48px; margin-bottom: 88px; }
+  .invite h2 { font-size: clamp(38px, 5.4vw, 64px); line-height: 1.05; letter-spacing: -0.045em; max-width: 9ch; }
+  .invite p { margin: 20px 0 28px; max-width: 38ch; font-size: 19px; line-height: 1.5; color: var(--ink-2); }
+  .invite button { width: min(400px, 78vw); padding: 70px 0 0; border: 0; background: none; cursor: pointer; transform: rotate(3deg); transition: transform 0.4s var(--ease); }
+  .invite button :global(.env) { width: 100%; }
+  .peek { position: absolute; z-index: 2; left: 6%; right: 6%; top: 8%; height: 80%; padding: 14px 20px; border-radius: 4px; background: #fbfbf8; color: #171717; box-shadow: 0 0 0 1.5px #171717; text-align: left; font-weight: 600; font-size: 20px; letter-spacing: -0.02em; transition: transform 0.45s var(--ease); }
+  .invite button:hover, .invite button:focus-visible { transform: rotate(0); }
+  .invite button:hover :global(.flap), .invite button:focus-visible :global(.flap) { transform: rotateX(180deg); z-index: 1; }
+  .invite button:hover .peek, .invite button:focus-visible .peek { transform: translateY(-34%); transition-delay: 0.12s; }
+  .invite button:hover :global(.stamp), .invite button:focus-visible :global(.stamp) { transform: rotate(-3deg); }
   .hello { margin-bottom: 12px; }
   .mail { font-weight: 600; font-size: clamp(26px, 5vw, 64px); line-height: 1.15; letter-spacing: -0.045em; text-decoration: none; }
   .mail:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
@@ -27,5 +46,6 @@ const groups = [{ name: "Social", list: social }, { name: "Coding", list: coding
   ul { display: flex; flex-wrap: wrap; gap: 0 28px; }
   li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 500; }
   li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 820px) { .invite { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 64px; } .invite button { justify-self: center; } }
   .end { margin-top: 40px; font-size: 14px; }
 </style>

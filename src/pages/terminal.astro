@@ -17,7 +17,7 @@ const spaces = [
 ];
 const help = [
   ["projects", "everything I have built"], ["open <name>", "read about one project, e.g. open 3"], ["skills", "languages and tools I use"],
-  ["about", "who I am"], ["education", "where I have studied"], ["socials", "all my social and coding profiles"], ["contact", "my email"],
+  ["about", "who I am"], ["education", "where I have studied"], ["socials", "all my social and coding profiles"], ["contact", "write to me"],
   ["fastfetch", "the summary from the top"], ["clear", "empty the screen"], ["exit", "back to the normal site"],
 ];
 const files = ["about.txt", "skills.txt", "education.txt", "socials.txt", "contact.txt"];
@@ -154,7 +154,7 @@ const index = { projects: sorted.map((w) => ({ id: w.id, name: w.name })), files
     <template data-out="about"><p>I'm {person.name}. I build web apps, AI tools, and sometimes the systems underneath them.</p><p>I study Data Science at IIT Madras, and did a physics degree before that.</p><p>I like rebuilding things to see how they work. That's how I ended up with a Docker written in Bash.</p></template>
     <template data-out="education">{education.map((e) => <div class="kv"><span class="pri">{e.when}</span><span>{e.what}, {e.where}</span></div>)}{certificates.map((c) => <div class="kv"><span class="pri">certificate</span><a href={c.url}>{c.name}</a></div>)}</template>
     <template data-out="socials">{[{ name: "Social", list: [...social, email] }, { name: "Coding", list: coding }].map((g) => <><p class="pea">{g.name}</p>{g.list.map((p) => <div class="kv"><Tech name={p.name} size={16} /><a href={p.url}>{p.handle}</a></div>)}</>)}</template>
-    <template data-out="contact"><p>Write to me at <a href={email.url}>{email.handle}</a></p></template>
+    <template data-out="contact"><p>Write to me at <a href={email.url}>{email.handle}</a></p><p>Or fill in <a href="/#letter">a short letter</a>, which takes about a minute.</p></template>
     <template data-out="ls"><p><b class="blu">projects/</b>  {files.join("  ")}</p></template>
     <template data-out="exit"><p>The normal site is <a href="/">this way</a>.</p></template>
     <script type="application/json" id="index" set:html={JSON.stringify(index)} />
