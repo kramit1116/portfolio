@@ -1,6 +1,6 @@
 /** Receives a letter from the site and emails it to me through Resend. Needs RESEND_API_KEY. */
 const TO = "kramit1116@gmail.com";
-const FROM = process.env.MESSAGE_FROM ?? "Portfolio <onboarding@resend.dev>";
+const FROM = "Portfolio <letters@kramit1116.me>";
 const KINDS = ["build a web app", "add AI to something", "fix something", "just say hello"];
 
 const reply = (status: number, error?: string) => Response.json(error ? { error } : { ok: true }, { status });
