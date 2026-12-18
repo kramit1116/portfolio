@@ -1,7 +1,7 @@
 {
   "slug": "mcp-gateway",
   "name": "mcp-gateway",
-  "area": "llm-ai",
+  "area": "hood",
   "tagline": "A gateway between AI agents and MCP tool servers that decides each tool call, holds credentials and logs it.",
   "summary": "An agent that calls tools can be misled into doing harm. mcpgw sits between agents and MCP tool servers and decides, per call, who may use which tool with which arguments, denying by default. It keeps upstream credentials, asks a person before risky calls, pins tool definitions, and writes every decision to a signed hash-chained audit log. It was tested against 15 scripted attack scenarios and its added latency was measured.",
   "what": [

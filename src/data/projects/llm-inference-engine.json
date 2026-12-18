@@ -1,7 +1,7 @@
 {
   "slug": "llm-inference-engine",
   "name": "llm-inference-engine",
-  "area": "llm-ai",
+  "area": "hood",
   "tagline": "A small LLM inference engine written from scratch, adding one serving technique at a time with benchmarks.",
   "summary": "Shows how LLM serving works by building it: a Llama-family model with its own attention, RoPE, sampler and byte-level BPE tokenizer, with PyTorch used for tensors only. KV cache, continuous batching, paged KV, prefix caching, int8/int4 weights and speculative decoding were added step by step, each with a test that the output does not change and a benchmark of what it buys. An OpenAI-compatible server sits on top. Real-weight checks match transformers, and negative results are reported.",
   "what": [

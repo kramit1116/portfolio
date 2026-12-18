@@ -1,19 +1,19 @@
 # kramit1116.me
 
-My portfolio: [kramit1116.me](https://kramit1116.me). Nine public systems, each with a datasheet page, and every
-measured number linked to the results file in its repository that produced it.
+My portfolio: [kramit1116.me](https://kramit1116.me). The home page lists what I've built, and
+[/terminal](https://kramit1116.me/terminal) is the same thing as a Linux desktop you can type into.
 
-Built from scratch with [Astro](https://astro.build): static pages, no framework runtime, no trackers. The only
-scripts are the area filters and the copy-email button.
+Made with [Astro](https://astro.build): static pages, a little plain TypeScript, no trackers.
 
 ## Structure
 
 ```
-src/data/projects/*.json   one file per project: summary, results with source paths, limits, stack, diagram
-src/data/projects.ts       order and the one headline figure per project
-src/data/site.ts           profile, links, education; typing speed read from Monkeytype at build time
-src/pages/                 home, /work/<slug> datasheets, /results index, 404
-src/components/            hero, work list, about, contact, filters, the four-layer mark
+src/data/work.json         every project: one-line hook, short description, tools, links
+src/data/projects/*.json   the longer pages: how it works, measurements with source paths, limits
+src/data/site.ts           profiles, tools, education
+src/data/icons.ts          tool icons (Simple Icons, plus a few drawn here), served as one /icons.svg
+src/pages/                 home, /terminal, /work/<slug>, /results, 404
+src/scripts/terminal.ts    the terminal: commands, history, tab completion
 scripts/og.py              renders the link-preview images in public/og/ (needs rsvg-convert)
 ```
 
@@ -25,5 +25,6 @@ npm run dev       # http://localhost:4321
 npm run build     # static output in dist/
 ```
 
-To add a project: add its JSON file, add it to the `order` list in `src/data/projects.ts`, then run
-`python3 scripts/og.py` for its preview image.
+To add a project, add an entry to `src/data/work.json`. It then shows up on the home page and in the terminal.
+To give it a page of its own, also add `src/data/projects/<id>.json`, list it in `src/data/projects.ts`, and run
+`python3 scripts/og.py`.

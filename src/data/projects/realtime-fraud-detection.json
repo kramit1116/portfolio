@@ -1,7 +1,7 @@
 {
   "slug": "realtime-fraud-detection",
   "name": "realtime-fraud-detection",
-  "area": "ml-systems",
+  "area": "ai",
   "tagline": "Real-time card fraud scoring on a Kafka stream, with drift monitoring, retraining and safe model releases.",
   "summary": "Fraud patterns change, so a model that scores payments also needs monitoring, retraining and a safe way to ship a new version. This project builds that whole loop on simulated card payments: streaming features, exactly-once processing, a LightGBM model, an analyst queue, and shadow and canary releases with automatic rollback. The data is synthetic, so the results show how the system behaves, not how it would do on real cards.",
   "what": [

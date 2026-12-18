@@ -1,0 +1,16 @@
+---
+import { work } from "../data/work";
+/** The fastfetch summary the terminal opens with. */
+const art = ["            _ _", " __ _ _ __ (_) |_", "/ _` | '  \\| |  _|", "\\__,_|_|_|_|_|\\__|"].join("\n");
+const facts = [
+  ["os", "CachyOS"], ["wm", "Hyprland, end-4 dots"], ["shell", "fish"], ["terminal", "kitty"],
+  ["studies", "Data Science, IIT Madras"], ["writes", "Python, TypeScript, SQL, Bash"], ["projects", String(work.length)],
+];
+---
+<div class="fetch">
+  <pre aria-hidden="true">{art}</pre>
+  <div>
+    {facts.map(([k, v]) => <div class="kv"><span class="pri">{k}</span><span>{v}</span></div>)}
+    <div class="dots" aria-hidden="true">{["pri", "pea", "grn", "blu", "err", "fg"].map((c) => <i class={c} />)}</div>
+  </div>
+</div>

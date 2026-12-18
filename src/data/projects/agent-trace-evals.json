@@ -1,7 +1,7 @@
 {
   "slug": "agent-trace-evals",
   "name": "agent-trace-evals",
-  "area": "llm-ai",
+  "area": "hood",
   "tagline": "Self-hosted store for AI agent traces, with evaluations and a release gate that blocks a worse version.",
   "summary": "Teams shipping AI agents need to see what an agent did and know whether a new version is worse. This is an OTLP ingest service, a ClickHouse and Postgres store, an evaluation runner and a paired-comparison gate that fails a release only when it is worse by more than a chosen margin and the data supports it. The ingest, gate and storage choices were measured, and the README reports where the measurements are weak.",
   "what": [

@@ -1,79 +1,78 @@
 ---
-import Filters from "./Filters.astro";
-import { projects, pad } from "../data/projects";
-import { earlier, type Area } from "../data/site";
-const count = (a: Area) => projects.filter((p) => p.area === a).length;
-const words = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve"];
+import { areas, areaKeys } from "../data/site";
+import { work } from "../data/work";
+import Tech from "./Tech.astro";
+const FIRST = 8;
+const tabs = [{ id: "all", name: "All", n: work.length }, ...areaKeys.map((a) => ({ id: a, name: areas[a], n: work.filter((w) => w.area === a).length }))];
 ---
 <section id="work">
-  <div class="wrap">
-    <p class="label"><b>§ 01</b> Work</p>
-    <h2 class="h2">{words[projects.length] ?? projects.length} systems, each tested in CI and measured.</h2>
-    <p class="lede">Built in December 2026. Each has a datasheet with its design, results and honest limits.</p>
-
-    <Filters name="work" counts={{ "llm-ai": count("llm-ai"), "ml-systems": count("ml-systems"), "full-stack": count("full-stack") }} />
-
-    <ol class="rows" data-filter-target="work">
-      {projects.map((p) => (
-        <li class="row" data-area={p.area}>
-          <span class="idx mono">{pad(p.index)}</span>
-          <div class="main">
-            <h3><a href={`/work/${p.slug}`} class="stretch">{p.name}</a></h3>
-            <p>{p.tagline}</p>
-            <ul class="stack">{p.stack.slice(0, 5).map((s) => <li class="tag">{s}</li>)}</ul>
-          </div>
-          <div class="metric">
-            <span class="fig">{p.figure.value}</span>
-            <span class="cap">{p.figure.caption}</span>
-          </div>
-          <span class="go mono" aria-hidden="true">datasheet →</span>
-        </li>
-      ))}
-    </ol>
-
-    <div class="earlier">
-      <h3 class="small mono">Before these</h3>
-      <ul>
-        {earlier.map((e) => (
-          <li><a href={e.url}>{e.name}</a><span>{e.text}</span></li>
-        ))}
-      </ul>
+  <div class="head">
+    <h2>Work</h2>
+    <div class="tabs" role="group" aria-label="Filter projects">
+      {tabs.map((t) => <button type="button" data-pick data-area={t.id} aria-pressed={String(t.id === "all")}>{t.name} <span>{t.n}</span></button>)}
     </div>
   </div>
+  <ul class="list" data-short>
+    {work.map((w, i) => {
+      const href = w.page ?? w.live ?? w.code;
+      return (
+        <li data-area={w.area} data-extra={i >= FIRST ? "" : undefined}>
+          <div>
+            <h3>{href ? <a href={href}>{w.hook}</a> : w.hook}</h3>
+            <p class="who"><span class="dot" />{w.name}</p>
+            <p class="with">{w.stack.map((s) => <Tech name={s} size={15} />)}</p>
+          </div>
+          <p class="text">{w.text}</p>
+          {href && <svg class="i go" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d={w.page ? "M4 12h16M14 6l6 6-6 6" : "M7 17 17 7M8 7h9v9"} /></svg>}
+        </li>
+      );
+    })}
+  </ul>
+  <button class="btn more" type="button">Show all {work.length} projects</button>
+  <p class="rest">Everything else is on <a href="https://github.com/kramit1116">GitHub</a>.</p>
 </section>
 
+<script>
+  const list = document.querySelector<HTMLElement>("#work .list")!;
+  const more = document.querySelector<HTMLElement>("#work .more")!;
+  const stack = document.querySelector<HTMLElement>(".stack")!;
+  const tabs = document.querySelectorAll<HTMLElement>("#work .tabs button");
+  let on = "all";
+  const show = (area: string) => {
+    on = area;
+    stack.dataset.on = area;
+    for (const t of tabs) t.setAttribute("aria-pressed", String(t.dataset.area === area));
+    for (const li of list.children) (li as HTMLElement).hidden = area !== "all" && (li as HTMLElement).dataset.area !== area;
+    list.toggleAttribute("data-filtered", area !== "all");
+    more.hidden = area !== "all" || !list.hasAttribute("data-short");
+  };
+  for (const b of document.querySelectorAll<HTMLElement>("[data-pick]")) {
+    b.addEventListener("click", () => show(b.classList.contains("plane") && on === b.dataset.area ? "all" : b.dataset.area!));
+  }
+  more.addEventListener("click", () => {
+    list.removeAttribute("data-short");
+    more.hidden = true;
+    list.querySelector<HTMLElement>("[data-extra] a")?.focus({ preventScroll: true });
+  });
+</script>
+
 <style>
-  .rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-2); }
-  .row {
-    position: relative; display: grid; grid-template-columns: 56px minmax(0, 1fr) minmax(220px, 300px);
-    gap: 8px 32px; padding: 30px 0; border-bottom: 1px solid var(--line); transition: background 0.15s;
-  }
-  .row::before { content: ""; position: absolute; left: -16px; top: 0; bottom: 0; width: 2px; background: var(--amber); opacity: 0; transition: opacity 0.15s; }
-  .row:hover { background: linear-gradient(90deg, var(--bg-2), transparent 85%); }
-  .row:hover::before { opacity: 1; }
-  .idx { font-size: 13px; color: var(--faint); padding-top: 6px; }
-  h3 { font: 500 clamp(20px, 2.2vw, 24px)/1.25 var(--mono); letter-spacing: -0.01em; margin-bottom: 8px; }
+  section { padding: 72px 0 0; scroll-margin-top: -24px; }
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; margin-bottom: 12px; }
+  li { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) 24px; gap: 8px 48px; padding: 28px 0; border-top: 1px solid var(--line); }
+  h3 { font-size: 21px; line-height: 1.3; letter-spacing: -0.02em; }
   h3 a { text-decoration: none; }
-  .stretch::after { content: ""; position: absolute; inset: 0; }
-  .main p { color: var(--muted); margin-bottom: 14px; max-width: 60ch; }
-  .stack { display: flex; flex-wrap: wrap; gap: 6px; }
-  .metric { display: flex; flex-direction: column; gap: 6px; padding-top: 2px; }
-  .metric .fig { font-size: clamp(24px, 2.6vw, 30px); line-height: 1.1; }
-  .cap { font-size: 14px; line-height: 1.45; color: var(--muted); }
-  .go { position: absolute; right: 0; bottom: 14px; font-size: 12px; color: var(--faint); opacity: 0; transition: opacity 0.15s; }
-  .row:hover .go { opacity: 1; color: var(--amber); }
-
-  .earlier { margin-top: 56px; display: grid; grid-template-columns: 56px 1fr; gap: 0 32px; }
-  .small { grid-column: 2; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); margin-bottom: 16px; }
-  .earlier ul { grid-column: 2; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px 32px; }
-  .earlier li { display: flex; flex-direction: column; gap: 4px; font-size: 15px; color: var(--muted); }
-  .earlier a { font: 500 15px/1.3 var(--mono); color: var(--ink); }
-
-  @media (max-width: 820px) {
-    .row { grid-template-columns: 36px 1fr; }
-    .metric { grid-column: 2; margin-top: 8px; }
-    .go { display: none; }
-    .earlier { grid-template-columns: 1fr; }
-    .small, .earlier ul { grid-column: 1; }
-  }
+  h3 a::after { content: ""; position: absolute; inset: 0; }
+  p { margin: 0; }
+  .who { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-weight: 500; font-size: 15px; }
+  .with { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: 14px; color: var(--muted); }
+  .text { color: var(--ink-2); max-width: 54ch; }
+  .go { margin-top: 4px; opacity: 0.35; transition: transform 0.25s var(--ease), opacity 0.2s; }
+  li:hover .go { opacity: 1; transform: translateX(4px); }
+  :global(.js) .list[data-short]:not([data-filtered]) [data-extra] { display: none; }
+  :global(html:not(.js)) .more { display: none; }
+  .more { margin-top: 8px; }
+  .rest { padding-top: 24px; color: var(--muted); font-size: 15px; }
+  .rest a { color: var(--ink); }
+  @media (max-width: 900px) { li { grid-template-columns: minmax(0, 1fr); padding: 24px 0; } .go { display: none; } .text { margin-top: 4px; } }
 </style>

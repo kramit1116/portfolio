@@ -1,0 +1,235 @@
+[
+  {
+    "id": "placement-portal",
+    "name": "Placement Portal",
+    "area": "apps",
+    "hook": "Campus placements, on one site.",
+    "text": "Students, companies and admins each get their own view of the same placement drive. I built it twice for two IIT Madras courses and got an S grade both times.",
+    "stack": [
+      "Flask",
+      "Vue.js",
+      "Celery",
+      "Redis",
+      "SQLite"
+    ],
+    "code": "https://github.com/kramit1116/Placement-Portal-V1"
+  },
+  {
+    "id": "invoice-audit-agent",
+    "name": "invoice-audit-agent",
+    "area": "apps",
+    "hook": "Catches mistakes in supplier invoices.",
+    "text": "Checks each invoice against its order and GST rules, and lists every problem with where it found it. In testing it found 98% of planted errors; plain rules found 15%.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "LangGraph",
+      "Next.js",
+      "PostgreSQL"
+    ],
+    "code": "https://github.com/kramit1116/invoice-audit-agent"
+  },
+  {
+    "id": "climatemind",
+    "name": "ClimateMind",
+    "area": "apps",
+    "hook": "Climate data on a globe you can spin.",
+    "text": "Climate data on a 3D Earth, with a simulator for trying out policies.",
+    "stack": [
+      "Next.js",
+      "Three.js",
+      "D3",
+      "FastAPI",
+      "PostgreSQL"
+    ],
+    "live": "https://climate-mind.vercel.app/"
+  },
+  {
+    "id": "llm-inference-engine",
+    "name": "llm-inference-engine",
+    "area": "hood",
+    "hook": "How AI chat answers quickly, built from scratch.",
+    "text": "A language-model server I wrote myself, adding one speed-up at a time and measuring each. Reusing a shared prompt cut the first reply from 6.2 s to 0.16 s.",
+    "stack": [
+      "Python",
+      "PyTorch",
+      "FastAPI",
+      "Docker"
+    ],
+    "code": "https://github.com/kramit1116/llm-inference-engine"
+  },
+  {
+    "id": "hospital-system",
+    "name": "Hospital management system",
+    "area": "apps",
+    "hook": "Appointments for patients, doctors and admins.",
+    "text": "Patients book, move or cancel visits. Doctors set their free hours and keep a history for each patient, and admins manage the accounts.",
+    "stack": [
+      "Python",
+      "Flask",
+      "SQLAlchemy"
+    ]
+  },
+  {
+    "id": "bis-saarthi",
+    "name": "BIS Saarthi",
+    "area": "apps",
+    "hook": "Ask about Indian Standards in English or Hindi.",
+    "text": "Every answer cites the official page it came from, and it refuses when it has no source. Made with a team for a Smart India Hackathon problem.",
+    "stack": [
+      "Python",
+      "SQLite",
+      "React",
+      "TypeScript"
+    ],
+    "code": "https://github.com/kramit1116/SIH107"
+  },
+  {
+    "id": "realtime-fraud-detection",
+    "name": "realtime-fraud-detection",
+    "area": "ai",
+    "hook": "Flags card fraud as payments come in.",
+    "text": "Scores every payment as it arrives, and retrains when spending patterns change.",
+    "stack": [
+      "Python",
+      "Kafka",
+      "LightGBM",
+      "MLflow"
+    ],
+    "code": "https://github.com/kramit1116/realtime-fraud-detection"
+  },
+  {
+    "id": "incident-room",
+    "name": "incident-room",
+    "area": "apps",
+    "hook": "A shared notebook for when things go down.",
+    "text": "A team handling an outage writes in one live document. It keeps working offline, and no edits were lost when I killed the server mid-session.",
+    "stack": [
+      "TypeScript",
+      "Next.js",
+      "Yjs",
+      "PostgreSQL",
+      "Redis"
+    ],
+    "code": "https://github.com/kramit1116/incident-room"
+  },
+  {
+    "id": "mcp-gateway",
+    "name": "mcp-gateway",
+    "area": "hood",
+    "hook": "A security guard for AI assistants.",
+    "text": "Sits between an assistant and the tools it can use, checks every request and keeps the passwords. It stopped 13 of 15 scripted attacks.",
+    "stack": [
+      "Python",
+      "Starlette",
+      "SQLite",
+      "Docker"
+    ],
+    "code": "https://github.com/kramit1116/mcp-gateway"
+  },
+  {
+    "id": "job-market-radar",
+    "name": "job-market-radar",
+    "area": "apps",
+    "hook": "Which skills are employers asking for?",
+    "text": "Tracks the skills in public job postings, and shows which ones your CV is missing.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Next.js"
+    ],
+    "code": "https://github.com/kramit1116/job-market-radar"
+  },
+  {
+    "id": "defect-inspection-service",
+    "name": "defect-inspection-service",
+    "area": "ai",
+    "hook": "Finds defects in product photos.",
+    "text": "Marks the damaged area in each photo, on an ordinary CPU. New photos get labelled and go back into training.",
+    "stack": [
+      "PyTorch",
+      "ONNX Runtime",
+      "FastAPI",
+      "Kubernetes"
+    ],
+    "code": "https://github.com/kramit1116/defect-inspection-service"
+  },
+  {
+    "id": "hyprclaw",
+    "name": "HyprClaw",
+    "area": "apps",
+    "hook": "A coding assistant for the terminal.",
+    "text": "It shows every change and waits for a yes before it edits a file. It also runs as a Telegram bot.",
+    "stack": [
+      "TypeScript",
+      "Bun"
+    ],
+    "code": "https://github.com/kramit1116/HyprClaw"
+  },
+  {
+    "id": "agent-trace-evals",
+    "name": "agent-trace-evals",
+    "area": "hood",
+    "hook": "A flight recorder for AI agents.",
+    "text": "Records every step an agent takes, and blocks a new version that does worse. Nothing was lost when I killed it 20 times under load.",
+    "stack": [
+      "Python",
+      "ClickHouse",
+      "OpenTelemetry",
+      "TypeScript"
+    ],
+    "code": "https://github.com/kramit1116/agent-trace-evals"
+  },
+  {
+    "id": "two-stage-recommender",
+    "name": "two-stage-recommender",
+    "area": "ai",
+    "hook": "Picks the next short video to show.",
+    "text": "Narrows the whole catalogue to a shortlist, then ranks the shortlist for each viewer.",
+    "stack": [
+      "Python",
+      "PyTorch",
+      "LightGBM",
+      "pandas"
+    ],
+    "code": "https://github.com/kramit1116/two-stage-recommender"
+  },
+  {
+    "id": "mini-docker",
+    "name": "mini-docker",
+    "area": "hood",
+    "hook": "Docker, rebuilt in Bash.",
+    "text": "A small container runtime that uses the same Linux features Docker does, with no Docker installed.",
+    "stack": [
+      "Bash",
+      "Linux"
+    ],
+    "code": "https://github.com/kramit1116/mini-docker"
+  },
+  {
+    "id": "comment-classifier",
+    "name": "Comment Category Prediction",
+    "area": "ai",
+    "hook": "Sorts comments into four categories.",
+    "text": "A text classifier for a dataset where some categories are much rarer than others. It scores 0.834 macro-F1.",
+    "stack": [
+      "Python",
+      "LightGBM"
+    ],
+    "code": "https://github.com/kramit1116/MLP-Project"
+  },
+  {
+    "id": "annex-coaching",
+    "name": "Annex Coaching",
+    "area": "apps",
+    "hook": "Two websites for a coaching centre in Gaya.",
+    "text": "Single-page sites for students and parents, who mostly open them on a phone.",
+    "stack": [
+      "HTML",
+      "CSS",
+      "Python"
+    ],
+    "code": "https://github.com/kramit1116/annex-coaching-website"
+  }
+]

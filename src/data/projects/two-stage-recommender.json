@@ -1,7 +1,7 @@
 {
   "slug": "two-stage-recommender",
   "name": "two-stage-recommender",
-  "area": "ml-systems",
+  "area": "ai",
   "tagline": "Retrieval then ranking for short-video recommendations, tested on random-exposure data.",
   "summary": "Recommenders are usually judged on logs shaped by the old system. This project uses KuaiRand-Pure, where part of the exposure was random, with day-based splits, bootstrap intervals, baselines built first, point-in-time features and off-policy estimates, plus a serving stack with time budgets. The honest result is that the learned models barely beat popularity.",
   "what": [

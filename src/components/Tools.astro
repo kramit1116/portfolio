@@ -1,0 +1,24 @@
+---
+import { tools } from "../data/site";
+import Tech from "./Tech.astro";
+---
+<section id="tools">
+  <h2>Tools I use</h2>
+  <dl>
+    {tools.map((g) => (
+      <div>
+        <dt>{g.name}</dt>
+        <dd>{g.items.map((t) => <Tech name={t} size={24} />)}</dd>
+      </div>
+    ))}
+  </dl>
+</section>
+<style>
+  section { padding: 96px 0 0; }
+  h2 { margin-bottom: 28px; }
+  dl > div { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 12px 32px; padding: 22px 0; border-top: 1px solid var(--line); }
+  dl > div:last-child { border-bottom: 1px solid var(--line); }
+  dt { color: var(--muted); font-size: 15px; line-height: 28px; }
+  dd { display: flex; flex-wrap: wrap; gap: 14px 32px; font-size: 18px; line-height: 28px; font-weight: 500; }
+  @media (max-width: 700px) { dl > div { grid-template-columns: minmax(0, 1fr); } dd { gap: 12px 24px; font-size: 17px; } }
+</style>

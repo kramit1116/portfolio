@@ -1,88 +1,58 @@
 ---
-import Mark from "./Mark.astro";
-import { person } from "../data/site";
-import { projects } from "../data/projects";
-interface Props { wpm: number }
-const { wpm } = Astro.props;
-const ticker = projects.map((p) => ({ value: p.figure.value, caption: p.figure.caption, slug: p.slug, name: p.name }));
+import { areas, areaKeys } from "../data/site";
+import { work } from "../data/work";
 ---
-<section class="hero">
-  <div class="grid-bg" aria-hidden="true"></div>
-  <div class="wrap hero-grid">
-    <div class="intro">
-      <p class="prompt mono"><span>amit@systems</span>:~$ whoami</p>
-      <h1>I build AI systems end to end, <em>and measure them.</em></h1>
-      <p class="lede">
-        I'm {person.name}, studying Data Science at IIT Madras. I work on every layer an ML product needs: the model,
-        the service that runs it, the monitoring around it and the screen a person uses. Every number on this site
-        links to the file that produced it.
-      </p>
-      <div class="cta">
-        <a class="btn primary" href="#work">See the work <span aria-hidden="true">↓</span></a>
-        <a class="btn" href={`mailto:${person.email}`}>Email me</a>
-        <a class="btn" href="https://github.com/kramit1116">GitHub <span aria-hidden="true">↗</span></a>
-      </div>
+<section id="top">
+  <div>
+    <h1>Hi, I'm Amit.</h1>
+    <p>I build software, from the screen people use down to the parts they never see.</p>
+    <p>So far that's mostly web apps and AI tools. I study Data Science at IIT Madras.</p>
+    <div class="links">
+      <a href="#work">See my work</a>
+      <a href="https://github.com/kramit1116">GitHub</a>
     </div>
-
-    <aside class="sheet" aria-label="At a glance">
-      <Mark size={150} animate labels class="sheet-mark" />
-      <dl>
-        <div><dt>Roles</dt><dd>{person.roles.join(" · ")}</dd></div>
-        <div><dt>Study</dt><dd>IIT Madras, B.S. Data Science and Applications</dd></div>
-        <div><dt>Shipped</dt><dd><span class="fig">{projects.length}</span> public systems, CI green on every one</dd></div>
-        <div><dt>Now</dt><dd>{person.now}</dd></div>
-        <div><dt>Typing</dt><dd><span class="fig">{wpm}</span> wpm on <a href="https://monkeytype.com/profile/kramit1116">Monkeytype</a>, 60 s test</dd></div>
-        <div><dt>Status</dt><dd class="status"><i aria-hidden="true"></i>Open to full-time roles</dd></div>
-      </dl>
-    </aside>
   </div>
-
-  <div class="ticker" aria-label="Measured results">
-    <ul class="track">
-      {[0, 1].map((copy) => ticker.map((t) => (
-        <li aria-hidden={copy === 1 ? "true" : undefined}>
-          <a href={`/work/${t.slug}`} tabindex={copy === 1 ? -1 : undefined}>
-            <span class="fig">{t.value}</span> {t.caption} <span class="who">{t.name}</span>
-          </a>
-        </li>
-      )))}
-    </ul>
+  <div class="scene">
+    <div class="stack" data-on="all">
+      {[...areaKeys].reverse().map((a, i) => (
+        <button class="plane" type="button" data-area={a} data-pick style={`--z:${i * 145}px`} aria-label={`Show ${areas[a]} projects`}>
+          <span class="name">{areas[a]}</span>
+          <span class="tiles">{work.filter((w) => w.area === a).map(() => <i />)}</span>
+        </button>
+      ))}
+    </div>
+    <p class="hint">Click a layer to filter the work below</p>
   </div>
 </section>
-
 <style>
-  .hero { position: relative; padding-top: clamp(48px, 8vw, 96px); overflow: hidden; }
-  .grid-bg {
-    position: absolute; inset: 0; z-index: -1; opacity: 0.45;
-    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 40px 40px;
-    mask-image: radial-gradient(ellipse 80% 70% at 30% 30%, #000 20%, transparent 75%);
+  section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; align-items: center; padding: 40px 0; }
+  h1 { font-size: clamp(52px, 7vw, 92px); line-height: 1; letter-spacing: -0.05em; margin-bottom: 28px; }
+  p { margin: 0 0 18px; font-size: 21px; line-height: 1.5; max-width: 30ch; color: var(--ink-2); }
+  .links { display: flex; gap: 28px; margin-top: 30px; font-weight: 500; }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .links a:hover { text-decoration-thickness: 2px; }
+  .scene { overflow: hidden; }
+  .stack { position: relative; width: 320px; height: 320px; margin: 250px auto 20px; transform: rotateX(58deg) rotateZ(-42deg); transform-style: preserve-3d; }
+  .plane {
+    position: absolute; inset: 0; padding: 22px; text-align: left; cursor: pointer;
+    border-radius: 24px; border: 1.5px solid var(--c); background: color-mix(in srgb, var(--panel) 91%, transparent); color: var(--ink);
+    box-shadow: 0 34px 44px -34px rgb(0 0 0 / 0.4); transform: translateZ(var(--z));
+    transition: transform 0.6s var(--ease), opacity 0.35s, background 0.35s, color 0.35s;
+    animation: rise 1.1s var(--ease) backwards;
   }
-  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); align-items: start; }
-  .prompt { font-size: 14px; color: var(--faint); margin-bottom: 22px; }
-  .prompt span { color: var(--teal); }
-  h1 { font-size: clamp(40px, 6.4vw, 76px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.02; margin-bottom: 28px; }
-  h1 em { font-style: normal; color: var(--amber); }
-  .lede { font-size: clamp(17px, 1.6vw, 19px); margin-bottom: 32px; }
-  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
-
-  .sheet { border: 1px solid var(--line-2); border-radius: 6px; background: var(--bg-2); padding: 24px 24px 8px; }
-  .sheet :global(.sheet-mark) { margin: 4px auto 20px; width: 70%; height: auto; }
-  dl { margin: 0; }
-  dl div { display: grid; grid-template-columns: 72px 1fr; gap: 14px; padding: 11px 0; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.5; }
-  dt { font: 500 11px/1.9 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
-  dd { margin: 0; color: var(--ink-2); }
-  .status { display: flex; align-items: center; gap: 9px; color: var(--teal); }
-  .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px #5fbfb022; }
-
-  .ticker { margin-top: clamp(56px, 8vw, 96px); border-block: 1px solid var(--line); overflow: hidden; }
-  .track { display: flex; width: max-content; animation: slide 70s linear infinite; }
-  .ticker:hover .track, .ticker:focus-within .track { animation-play-state: paused; }
-  .track li { flex: none; }
-  .track a { display: block; padding: 15px 28px; font: 400 13.5px/1 var(--mono); color: var(--muted); text-decoration: none; border-right: 1px solid var(--line); white-space: nowrap; }
-  .track a:hover { color: var(--ink); background: var(--bg-2); }
-  .who { color: var(--faint); margin-left: 6px; }
-  @keyframes slide { to { transform: translateX(-50%); } }
-  @media (prefers-reduced-motion: reduce) { .track { flex-wrap: wrap; width: auto; } .track li[aria-hidden] { display: none; } }
-  @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } .sheet :global(.sheet-mark) { width: 52%; } }
+  @keyframes rise { from { transform: translateZ(0); } }
+  .plane:hover { transform: translateZ(calc(var(--z) + 14px)); }
+  .name { display: block; font-weight: 600; font-size: 22px; letter-spacing: -0.02em; margin-bottom: 16px; }
+  .tiles { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tiles i { width: 52px; height: 52px; border-radius: 12px; background: var(--c); transition: background 0.35s; }
+  .stack:not([data-on="all"]) .plane { opacity: 0.4; }
+  .stack[data-on="apps"] [data-area="apps"], .stack[data-on="ai"] [data-area="ai"], .stack[data-on="hood"] [data-area="hood"] {
+    opacity: 1; background: var(--c); color: #171717; transform: translateZ(calc(var(--z) + 50px));
+  }
+  .stack[data-on="ai"] [data-area="ai"] { color: #fff; }
+  .stack[data-on="apps"] [data-area="apps"] i, .stack[data-on="ai"] [data-area="ai"] i, .stack[data-on="hood"] [data-area="hood"] i { background: rgb(255 255 255 / 0.9); }
+  .hint { margin: 0 auto; max-width: none; text-align: center; font-size: 14px; color: var(--muted); }
+  :global(html:not(.js)) .hint { display: none; }
+  @media (max-width: 900px) { section { grid-template-columns: minmax(0, 1fr); padding-top: 24px; } }
+  @media (max-width: 480px) { .stack { transform: scale(0.74) rotateX(58deg) rotateZ(-42deg); margin: 150px 0 -30px calc(50% - 160px); } p { font-size: 19px; } }
 </style>

@@ -1,0 +1,49 @@
+---
+import { person, social, coding } from "../data/site";
+
+interface Props { title?: string; description?: string; image?: string }
+const {
+  title = person.name,
+  description = "I build software: web apps, AI tools, and sometimes the systems underneath them. Here's what I've made so far.",
+  image = "/og/home.png",
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: person.name,
+  alternateName: person.handle,
+  url: person.url,
+  email: `mailto:${person.email}`,
+  affiliation: { "@type": "CollegeOrUniversity", name: "Indian Institute of Technology Madras" },
+  sameAs: [...social, ...coding].map((p) => p.url),
+};
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={person.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:site" content="@kramit1116" />
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+<script is:inline>
+  (() => {
+    const d = document.documentElement;
+    let t = null;
+    try { t = localStorage.getItem("theme"); } catch {}
+    d.dataset.theme = t || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    d.classList.add("js");
+  })();
+</script>

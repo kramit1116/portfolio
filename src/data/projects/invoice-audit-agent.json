@@ -1,7 +1,7 @@
 {
   "slug": "invoice-audit-agent",
   "name": "invoice-audit-agent",
-  "area": "llm-ai",
+  "area": "apps",
   "tagline": "Reads supplier invoices, checks them against orders and GST rules, and lists each problem with its source.",
   "summary": "Companies pay supplier invoices that may have wrong arithmetic, wrong tax, duplicates or no matching order. This reads a PDF or scan, compares it with purchase orders, goods receipts and earlier invoices, and lists each problem with the text or record behind it, then waits for a person to decide. The model only reads the page; plain code does all arithmetic and matching, with money kept as integer paise. It was tested on 150 synthetic invoices with page layouts the readers were not built on, and the weak results are reported as they are.",
   "what": [

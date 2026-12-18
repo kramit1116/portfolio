@@ -1,7 +1,7 @@
 {
   "slug": "defect-inspection-service",
   "name": "defect-inspection-service",
-  "area": "ml-systems",
+  "area": "ai",
   "tagline": "CPU service for defect segmentation with model releases, drift monitoring and a labelling loop.",
   "summary": "A segmentation model is only useful if it can be served, updated and watched. This service runs a MobileNetV3 U-Net, distilled from a larger SegFormer ensemble, on CPU through ONNX Runtime, with dynamic batching, shadow and canary releases, rollback, drift alerts and a screen for labelling uncertain images. The student keeps about 92% of the teacher's score and is weaker on every class, which the README reports plainly.",
   "what": [

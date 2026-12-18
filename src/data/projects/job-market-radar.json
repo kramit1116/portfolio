@@ -1,7 +1,7 @@
 {
   "slug": "job-market-radar",
   "name": "job-market-radar",
-  "area": "full-stack",
+  "area": "apps",
   "tagline": "Skill trends from public job postings that allow automated use, with search and a private CV skill-gap view.",
   "summary": "This collects postings from Hacker News and the public Greenhouse, Lever and Ashby APIs, removes duplicates, extracts skills, seniority and location, and serves trends, co-occurrence, hybrid search and a CV skill-gap view that runs in the browser. Each processor was scored on hand-written guidelines and a labelled sample, and the README separates first-pass numbers from ones measured after fixing errors on the same sample.",
   "what": [

@@ -1,0 +1,13 @@
+---
+import { icon } from "../data/icons";
+/** A tool's icon, with its name unless `bare`. */
+interface Props { name: string; size?: number; bare?: boolean }
+const { name, size = 22, bare = false } = Astro.props;
+const i = icon(name);
+---
+<span class="tech"><svg width={size} height={size} aria-hidden="true" style={`--cl:${i.light};--cd:${i.dark}`}><use href={`/icons.svg#${i.id}`} /></svg>{!bare && name}</span>
+<style>
+  .tech { display: inline-flex; align-items: center; gap: 0.5em; white-space: nowrap; }
+  svg { flex: none; color: var(--cl); }
+  :global([data-theme="dark"]) svg, :global(.always-dark) svg { color: var(--cd); }
+</style>

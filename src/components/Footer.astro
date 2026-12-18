@@ -1,16 +1,31 @@
 ---
-import { person } from "../data/site";
-const built = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
+import { person, social, coding } from "../data/site";
+import Tech from "./Tech.astro";
+const groups = [{ name: "Social", list: social }, { name: "Coding", list: coding }];
 ---
-<footer class="wrap foot">
-  <p>© {new Date().getFullYear()} {person.name}</p>
-  <p>Built from scratch with Astro. No trackers, no cookies. <a href="https://github.com/kramit1116/portfolio">Source</a> · built {built}</p>
+<footer id="contact" class="wrap">
+  <p class="hello">Say hello</p>
+  <a class="mail" href={`mailto:${person.email}`}>{person.email}</a>
+  <div class="row">
+    {groups.map((g) => (
+      <nav aria-label={`${g.name} profiles`}>
+        <p>{g.name}</p>
+        <ul>{g.list.map((p) => <li><a href={p.url} rel="me"><Tech name={p.name} size={18} /></a></li>)}</ul>
+      </nav>
+    ))}
+  </div>
+  <p class="end">© {new Date().getFullYear()} {person.name}</p>
 </footer>
 <style>
-  .foot {
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px;
-    margin-top: clamp(80px, 12vw, 140px); padding: 28px 0 40px; border-top: 1px solid var(--line);
-    font: 400 13px/1.5 var(--mono); color: var(--faint);
-  }
-  .foot p { margin: 0; }
+  footer { border-top: 1px solid var(--line); padding-block: 64px 48px; }
+  p { margin: 0; color: var(--muted); }
+  .hello { margin-bottom: 12px; }
+  .mail { font-weight: 600; font-size: clamp(26px, 5vw, 64px); line-height: 1.15; letter-spacing: -0.045em; text-decoration: none; }
+  .mail:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+  .row { display: flex; flex-wrap: wrap; gap: 24px 80px; margin-top: 48px; }
+  .row p { font-size: 14px; }
+  ul { display: flex; flex-wrap: wrap; gap: 0 28px; }
+  li a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 500; }
+  li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .end { margin-top: 40px; font-size: 14px; }
 </style>

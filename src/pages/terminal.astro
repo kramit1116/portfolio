@@ -1,0 +1,163 @@
+---
+import "@fontsource-variable/google-sans-flex/wght.css";
+import "@fontsource-variable/jetbrains-mono/wght.css";
+import "../styles/terminal.css";
+import Head from "../components/Head.astro";
+import Tech from "../components/Tech.astro";
+import Fetch from "../components/Fetch.astro";
+import { person, social, coding, tools, education, certificates, areas, areaKeys } from "../data/site";
+import { work } from "../data/work";
+
+const email = { name: "Email", handle: person.email, url: `mailto:${person.email}` };
+const sorted = areaKeys.flatMap((a) => work.filter((w) => w.area === a));
+const spaces = [
+  { name: "Terminal", d: "M7 9l3 3-3 3M12.5 15H17M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" },
+  { name: "Projects", d: "M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" },
+  { name: "About", d: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20.5c.8-3.6 3.8-5.5 7.500-5.500s6.700 1.900 7.500 5.500" },
+];
+const help = [
+  ["projects", "everything I have built"], ["open <name>", "read about one project, e.g. open 3"], ["skills", "languages and tools I use"],
+  ["about", "who I am"], ["education", "where I have studied"], ["socials", "all my social and coding profiles"], ["contact", "my email"],
+  ["fastfetch", "the summary from the top"], ["clear", "empty the screen"], ["exit", "back to the normal site"],
+];
+const files = ["about.txt", "skills.txt", "education.txt", "socials.txt", "contact.txt"];
+const bare = (u: string) => u.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "");
+const index = { projects: sorted.map((w) => ({ id: w.id, name: w.name })), files };
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <Head title="Terminal · Amit Kumar Verma" description="My portfolio as a Linux desktop. Type help to look around." />
+  </head>
+  <body>
+    <h1 class="sr">{person.name}, terminal version</h1>
+
+    <nav class="bar" aria-label="Bar">
+      <button type="button" class="spark" popovertarget="side" aria-label="Profiles and links" title="Profiles and links"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.300 7.200L21.500 11.500l-7.200 2.300L12 21l-2.300-7.200L2.500 11.500l7.200-2.300z" /></svg></span></button>
+      <div class="spaces" role="group" aria-label="Workspaces">
+        {spaces.map((s, i) => <button type="button" data-ws={i + 1} aria-pressed={String(i === 0)} aria-label={s.name} title={s.name}><span>{i + 1}</span></button>)}
+      </div>
+      <div class="end">
+        <button type="button" data-theme-toggle aria-label="Switch theme"><span class="soft">
+          <svg class="i moon" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z" /></svg>
+          <svg class="i sun" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400" /></svg>
+        </span></button>
+        <div class="clock" aria-hidden="true"><b data-hh></b><b data-mm></b><small data-dm></small></div>
+        <button type="button" data-power aria-label="Power menu" title="Power menu"><span><svg class="i" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.300 6.800a8 8 0 1 0 11.400 0" /></svg></span></button>
+      </div>
+    </nav>
+
+    <main>
+      <svg class="paper" viewBox="0 0 1400 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+        <circle class="sky2" cx="1130" cy="440" r="430" /><circle class="sky3" cx="1130" cy="440" r="260" /><circle class="orb" cx="1130" cy="440" r="104" />
+        <path class="far" d="M0 560C200 480 380 520 560 545S900 470 1080 520s220 40 320-20V900H0z" />
+        <path class="mid" d="M0 640c240-70 420 0 640-20s360-60 540-10 160 30 220 0v290H0z" />
+        <g class="train">
+          <g class="body"><rect x="930" y="646" width="130" height="44" rx="8" /><rect x="1064" y="646" width="130" height="44" rx="8" /><path d="M1198 646h100c18 0 30 20 34 44h-134z" /></g>
+          <g class="stripe"><rect x="930" y="678" width="130" height="5" /><rect x="1064" y="678" width="130" height="5" /><rect x="1198" y="678" width="130" height="5" /></g>
+          <g class="panes">{[0, 1].flatMap((c) => [0, 1, 2, 3].map((n) => <rect x={942 + c * 134 + n * 28} y="656" width="20" height="13" rx="3" />))}{[0, 1, 2].map((n) => <rect x={1210 + n * 28} y="656" width="20" height="13" rx="3" />)}</g>
+        </g>
+        <g class="near"><rect y="690" width="1400" height="12" />{Array.from({ length: 9 }, (_, i) => <rect x={60 + i * 160} y="700" width="14" height="140" />)}<path d="M0 800c260-50 460 10 700-10s420-50 700 0v110H0z" /></g>
+        <path class="branch" d="M1400 18c-90 6-150 34-230 36-60 2-100-14-150 6M1230 46c-20 30-50 40-80 46M1320 30c-6 34-24 56-50 70" />
+        <g class="bloom">{[[1020, 60, 13], [1042, 46, 11], [1096, 50, 14], [1150, 92, 15], [1172, 80, 11], [1206, 40, 14], [1268, 102, 15], [1292, 84, 11], [1340, 22, 15], [1380, 34, 12]].map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}</g>
+        <g class="bloom2">{[[1030, 72, 8], [1112, 62, 8], [1160, 104, 8], [1222, 54, 9], [1280, 112, 8], [1356, 36, 9]].map(([x, y, r]) => <circle cx={x} cy={y} r={r} />)}
+          {[[1010, 300, -2], [1120, 220, -6], [1210, 360, -9], [1300, 250, -12], [1370, 410, -4]].map(([x, y, d]) => <ellipse class="petal" cx={x} cy={y} rx="6" ry="3.5" style={`animation-delay:${d}s`} />)}</g>
+      </svg>
+
+      <div class="space" data-space="1">
+        <section class="win term always-dark" aria-label="Terminal">
+          <div class="out" tabindex="0" role="group" aria-label="Terminal output">
+            <div class="log" role="log">
+              <div class="entry"><p class="line"><b class="grn">amit@portfolio</b> <span class="blu">~</span><span class="mut">&gt;</span> fastfetch</p><Fetch /><p>Hi, I'm Amit. Type a command, or use the buttons below.</p></div>
+            </div>
+            <label class="prompt"><span aria-hidden="true"><b class="grn">amit@portfolio</b> <span class="blu">~</span><span class="mut">&gt;</span></span><span class="sr">Type a command</span><input type="text" placeholder="type help" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" /></label>
+          </div>
+          <div class="chips">{["projects", "skills", "about", "socials", "contact", "help"].map((c) => <button type="button" data-run={c}>{c}</button>)}</div>
+        </section>
+        <div class="desk-clock"><time><span data-hh></span>:<span data-mm></span></time><p data-long></p></div>
+      </div>
+
+      <div class="space" data-space="2" hidden>
+        <section class="win files" aria-label="Projects">
+          <div class="places">
+            <h2>Projects</h2>
+            <div role="group" aria-label="Folders">
+              <button type="button" data-folder="all" aria-pressed="true"><span>All</span><span>{work.length}</span></button>
+              {areaKeys.map((a) => <button type="button" data-folder={a} aria-pressed="false"><span>{areas[a]}</span><span>{work.filter((w) => w.area === a).length}</span></button>)}
+            </div>
+          </div>
+          <div class="grid">
+            {work.map((w) => (
+              <button type="button" class="card" data-area={w.area} data-run={`open ${w.id}`}>
+                <strong>{w.hook}</strong><span class="name">{w.name}</span>
+                <span class="icons">{w.stack.map((s) => <span title={s}><Tech name={s} size={18} bare /><span class="sr">{s}</span></span>)}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <div class="space" data-space="3" hidden>
+        <section class="win me" aria-label="About">
+          <img src="/img/amit.webp" width="560" height="700" alt={person.name} loading="lazy" />
+          <div>
+            <h2>{person.name}</h2>
+            <p class="big">I build software: web apps, AI tools, and sometimes the systems underneath them. I study Data Science at IIT Madras, and did a physics degree before that.</p>
+            <p>I like rebuilding things to see how they work, so I made a small Docker in Bash and wrote a language-model server from scratch.</p>
+            <h3>What I use</h3>
+            <dl>{tools.map((g) => <div><dt>{g.name}</dt><dd>{g.items.map((t) => <Tech name={t} size={18} />)}</dd></div>)}</dl>
+          </div>
+        </section>
+      </div>
+
+      <nav class="dock" aria-label="Dock">
+        {spaces.map((s, i) => <button type="button" data-ws={i + 1} aria-pressed={String(i === 0)} aria-label={s.name} title={s.name}><svg class="i" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d={s.d} /></svg></button>)}
+        <hr />
+        <a href="/" aria-label="Normal site" title="Normal site"><svg class="i" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.500 2.600 3.800 5.600 3.800 9s-1.300 6.400-3.800 9c-2.500-2.600-3.800-5.600-3.800-9S9.500 5.600 12 3z" /></svg></a>
+        {[social[0], social[1], email].map((p) => <a href={p.url} aria-label={p.name} title={p.name}><Tech name={p.name} size={21} bare /></a>)}
+      </nav>
+    </main>
+
+    <aside id="side" popover aria-label="Profiles and links">
+      <div class="who"><img src="/img/amit.webp" width="56" height="56" alt="" /><div><strong>{person.name}</strong><span>{person.handle} everywhere</span></div></div>
+      {[{ name: "Social", list: [...social, email] }, { name: "Coding", list: coding }].map((g) => (
+        <><h2>{g.name}</h2><ul>{g.list.map((p) => <li><a href={p.url}><Tech name={p.name} size={18} /><small>{p.handle}</small></a></li>)}</ul></>
+      ))}
+    </aside>
+
+    <dialog aria-label="Power menu">
+      <h2>Leaving already?</h2>
+      <div>
+        <a href="/"><svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M10 8l-4 4 4 4M6 12h9" /></svg>Normal site</a>
+        <button type="button" data-restart><svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.300 6.300M20 5v6h-6" /></svg>Restart</button>
+        <button type="button" data-stay><svg class="i" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>Stay</button>
+      </div>
+    </dialog>
+
+    <!-- What each command prints. The script clones these, so every output is plain HTML. -->
+    <template data-out="fastfetch"><Fetch /></template>
+    <template data-out="help">{help.map(([k, v]) => <div class="kv"><span class="pri">{k}</span><span>{v}</span></div>)}<p class="mut">Tab completes, and the up arrow brings back old commands.</p></template>
+    <template data-out="projects">
+      {areaKeys.map((a) => <><p class="pea">{areas[a]}</p>{sorted.map((w, i) => w.area === a && <div class="item"><span class="mut">{i + 1}</span><button type="button" data-run={`open ${w.id}`}>{w.name}</button><span>{w.hook}</span></div>)}</>)}
+      <p class="mut">Click a name, or type open and its number.</p>
+    </template>
+    {sorted.map((w) => (
+      <template data-out={`open ${w.id}`}>
+        <p class="pri"><b>{w.name}</b></p><p class="pea">{w.hook}</p><p>{w.text}</p>
+        <p class="techs">{w.stack.map((s) => <Tech name={s} size={16} />)}</p>
+        {w.live && <div class="kv"><span class="mut">live</span><a href={w.live}>{bare(w.live)}</a></div>}
+        {w.code && <div class="kv"><span class="mut">code</span><a href={w.code}>{bare(w.code)}</a></div>}
+        {w.page && <div class="kv"><span class="mut">more</span><a href={w.page}>how it works, and what doesn't yet</a></div>}
+      </template>
+    ))}
+    <template data-out="skills">{tools.map((g) => <div class="kv"><span class="pri">{g.name}</span><span class="techs">{g.items.map((t) => <Tech name={t} size={16} />)}</span></div>)}</template>
+    <template data-out="about"><p>I'm {person.name}. I build web apps, AI tools, and sometimes the systems underneath them.</p><p>I study Data Science at IIT Madras, and did a physics degree before that.</p><p>I like rebuilding things to see how they work. That's how I ended up with a Docker written in Bash.</p></template>
+    <template data-out="education">{education.map((e) => <div class="kv"><span class="pri">{e.when}</span><span>{e.what}, {e.where}</span></div>)}{certificates.map((c) => <div class="kv"><span class="pri">certificate</span><a href={c.url}>{c.name}</a></div>)}</template>
+    <template data-out="socials">{[{ name: "Social", list: [...social, email] }, { name: "Coding", list: coding }].map((g) => <><p class="pea">{g.name}</p>{g.list.map((p) => <div class="kv"><Tech name={p.name} size={16} /><a href={p.url}>{p.handle}</a></div>)}</>)}</template>
+    <template data-out="contact"><p>Write to me at <a href={email.url}>{email.handle}</a></p></template>
+    <template data-out="ls"><p><b class="blu">projects/</b>  {files.join("  ")}</p></template>
+    <template data-out="exit"><p>The normal site is <a href="/">this way</a>.</p></template>
+    <script type="application/json" id="index" set:html={JSON.stringify(index)} />
+    <script>import "../scripts/theme"; import "../scripts/terminal";</script>
+  </body>
+</html>
