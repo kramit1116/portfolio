@@ -1,0 +1,66 @@
+{
+  "slug": "small-model-training",
+  "name": "small-model-training",
+  "area": "ai",
+  "tagline": "When does a small fine-tuned model beat a large prompted one? On this task, it doesn't.",
+  "summary": "Fine-tunes Qwen3.5-0.8B with LoRA to read GST invoices into a fixed JSON schema, then tests it on page layouts it never saw in training. It does well on one new layout. On the two test layouts it mostly fails, and Claude Sonnet 5.5 with three examples and no training is far ahead.",
+  "what": [
+    "Builds synthetic invoices with the generator from invoice-audit-agent, and checks for leaks between training and test.",
+    "LoRA fine-tuning on free Kaggle GPUs, with runs at three ranks, three data sizes and three seeds.",
+    "Preference tuning (DPO) on the model's own mistakes. It made results on new layouts worse.",
+    "Baselines scored on the same invoices: a rules reader, the untrained model with three examples, and Claude Sonnet 5.5."
+  ],
+  "results": [
+    {
+      "label": "Claude Sonnet 5.5 with three examples, invoices fully correct",
+      "value": "87.3% (82 to 92)",
+      "baseline": "12.7% (7 to 19) for the 0.8B model with the same examples",
+      "condition": "150 synthetic test invoices, 2 unseen layouts, one run, 95% bootstrap",
+      "source": "results/claude_sonnet-5-5_fewshot3_test_2026-12-19/score_test.json"
+    },
+    {
+      "label": "Fine-tuned 0.8B model, invoices fully correct on unseen layouts",
+      "value": "0% to 14%",
+      "baseline": "12.7% for the same model with three examples and no training",
+      "condition": "LoRA r16, 2,000 invoices, six training runs over three seeds, 150 test invoices each",
+      "source": "README.md"
+    },
+    {
+      "label": "Fine-tuned 0.8B model, invoices fully correct on the development layout",
+      "value": "79.7% (75 to 84)",
+      "baseline": "51.0% (41 to 61) for three examples, on the first 100 of the 300",
+      "condition": "LoRA r16, 2,000 invoices, seed 1, 300 invoices, layout not trained on",
+      "source": "results/sft-r16-n2000-s1_2026-12-15/score_dev.json"
+    },
+    {
+      "label": "Preference tuning, mean field accuracy on unseen layouts",
+      "value": "0.790 (0.735 to 0.842)",
+      "baseline": "0.888 (0.867 to 0.905) before it",
+      "condition": "65 preference pairs, one seed, 150 invoices",
+      "source": "results/sft-dpo-r16-n2000-s1_round3_2026-12-19/dpo/score_test.json"
+    },
+    {
+      "label": "Claude Sonnet 5.5, cost to read 150 invoices",
+      "value": "1.90 USD",
+      "baseline": null,
+      "condition": "617,541 input and 66,396 output tokens, prices of 19 December 2026",
+      "source": "results/claude_sonnet-5-5_fewshot3_test_2026-12-19/usage.json"
+    }
+  ],
+  "headline": 0,
+  "limits": [
+    "Training again with the same settings and seed gives quite different scores on the test layouts. Generating the answers is repeatable, so the cause is in training, and I haven't found it.",
+    "The invoices are synthetic, from one generator, and training used only three layouts.",
+    "The trained weights aren't released, and it was never timed on a CPU."
+  ],
+  "stack": [
+    "Python",
+    "PyTorch",
+    "Hugging Face",
+    "Claude API",
+    "pytest"
+  ],
+  "diagram": "invoice-audit-agent generator -> train / dev / test + leak report\n  -> Kaggle T4: SFT (LoRA) -> adapter -> answers -> scorer -> results/*.json\n                  \\-> DPO on the model's own mistakes (no gain)\n  same scorer for the baselines: rules reader, 0.8B with 3 examples, Claude Sonnet 5.5 with 3 examples",
+  "links": [],
+  "period": "Dec 2026"
+}

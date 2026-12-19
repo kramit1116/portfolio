@@ -157,6 +157,19 @@
     "code": "https://github.com/kramit1116/defect-inspection-service"
   },
   {
+    "id": "lowres-speech-recognition",
+    "name": "lowres-speech-recognition",
+    "area": "ai",
+    "hook": "Speech to text for Magahi.",
+    "text": "Magahi is spoken in Bihar, and Whisper gets most of its words wrong. After training on 40 hours of speech, the word error rate fell from 92% to 36%.",
+    "stack": [
+      "Python",
+      "PyTorch",
+      "Hugging Face"
+    ],
+    "code": "https://github.com/kramit1116/lowres-speech-recognition"
+  },
+  {
     "id": "hyprclaw",
     "name": "HyprClaw",
     "area": "apps",
@@ -195,6 +208,19 @@
       "pandas"
     ],
     "code": "https://github.com/kramit1116/two-stage-recommender"
+  },
+  {
+    "id": "small-model-training",
+    "name": "small-model-training",
+    "area": "ai",
+    "hook": "Can a small trained model beat a big one?",
+    "text": "Not at reading invoices. I trained a small model for the job, and Claude with three examples still got far more of them fully right.",
+    "stack": [
+      "Python",
+      "PyTorch",
+      "Hugging Face"
+    ],
+    "code": "https://github.com/kramit1116/small-model-training"
   },
   {
     "id": "mini-docker",

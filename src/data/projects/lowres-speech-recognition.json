@@ -1,0 +1,58 @@
+{
+  "slug": "lowres-speech-recognition",
+  "name": "lowres-speech-recognition",
+  "area": "ai",
+  "tagline": "Speech recognition for Magahi, a language general models handle badly.",
+  "summary": "Fine-tunes Whisper-small with LoRA on about 40 hours of read Magahi speech from IISc's RESPIN corpus. No speaker or sentence appears in both training and test. The error rate falls by more than half, but the training audio covers one dialect, and the results are much worse on the others.",
+  "what": [
+    "Data pipeline that streams the corpus on Kaggle and splits it by speaker and by sentence.",
+    "LoRA fine-tuning, scored by word and character error rate, with intervals that resample speakers.",
+    "Error analysis by dialect, gender and kind of mistake. The most common mistakes are spelling variants of the same word.",
+    "A recording page for collecting more speech. It asks for consent first, refuses under-18s, and deletes the audio if a speaker withdraws."
+  ],
+  "results": [
+    {
+      "label": "Word error rate after fine-tuning",
+      "value": "35.8% (33.9 to 38.0)",
+      "baseline": "92.5% (88.1 to 97.6) for Whisper-small as it comes",
+      "condition": "2,165 test utterances, 160 unseen speakers, one seed, 95% bootstrap over speakers",
+      "source": "results/sft-r32-s0_2026-12-16/result.json"
+    },
+    {
+      "label": "Character error rate after fine-tuning",
+      "value": "13.7% (12.8 to 14.8)",
+      "baseline": "49.6% (46.1 to 53.7) for Whisper-small as it comes",
+      "condition": "Same test set",
+      "source": "results/sft-r32-s0_2026-12-16/result.json"
+    },
+    {
+      "label": "Word error rate on the dialect it does worst on",
+      "value": "58.1%",
+      "baseline": "23.2% on the dialect it was trained on",
+      "condition": "Dialects D4 and D1, same test set",
+      "source": "results/sft-r32-s0_2026-12-16/result.json"
+    },
+    {
+      "label": "Time to transcribe one second of audio on a CPU, int8",
+      "value": "0.82 s",
+      "baseline": "1.08 s in fp32",
+      "condition": "60 utterances, 4 Kaggle CPU cores, Bengali-token adapter",
+      "source": "results/cpu_latency_2026-12-19/cpu_latency.json"
+    }
+  ],
+  "headline": 0,
+  "limits": [
+    "Trained on one dialect of four, so it makes far more mistakes on the others.",
+    "Read sentences about farming and banking only. It hasn't been tested on conversation or noisy audio.",
+    "One training seed per result, and the trained weights aren't published."
+  ],
+  "stack": [
+    "Python",
+    "PyTorch",
+    "Hugging Face",
+    "pytest"
+  ],
+  "diagram": "RESPIN corpus (streamed on Kaggle) -> filters -> speaker-separate splits\n  -> LoRA on Whisper-small -> adapter -> transcripts -> WER / CER + error analysis\nadapter + WAV file -> streaming demo -> text per window\nspeaker in a browser -> consent -> recordings -> export",
+  "links": [],
+  "period": "Dec 2026"
+}

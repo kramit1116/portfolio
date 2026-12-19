@@ -1,6 +1,6 @@
 import type { Area } from "./site";
 
-/** The nine projects with a page of their own: measured results, limits and architecture. */
+/** The eleven projects with a page of their own: measured results, limits and architecture. */
 export interface Result {
   label: string;
   value: string;
@@ -39,8 +39,10 @@ const order = [
   "mcp-gateway",
   "job-market-radar",
   "defect-inspection-service",
+  "lowres-speech-recognition",
   "agent-trace-evals",
   "two-stage-recommender",
+  "small-model-training",
 ];
 
 export const projects: Project[] = order.map((slug) => {
