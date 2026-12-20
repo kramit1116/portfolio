@@ -51,7 +51,7 @@
   "limits": [
     "Training again with the same settings and seed gives quite different scores on the test layouts. Generating the answers is repeatable, so the cause is in training, and I haven't found it.",
     "The invoices are synthetic, from one generator, and training used only three layouts.",
-    "The trained weights aren't released, and it was never timed on a CPU."
+    "It was never timed on a CPU."
   ],
   "stack": [
     "Python",
@@ -61,6 +61,11 @@
     "pytest"
   ],
   "diagram": "invoice-audit-agent generator -> train / dev / test + leak report\n  -> Kaggle T4: SFT (LoRA) -> adapter -> answers -> scorer -> results/*.json\n                  \\-> DPO on the model's own mistakes (no gain)\n  same scorer for the baselines: rules reader, 0.8B with 3 examples, Claude Sonnet 5.5 with 3 examples",
-  "links": [],
+  "links": [
+    {
+      "label": "Model on Hugging Face",
+      "url": "https://huggingface.co/kramit1116/qwen3.5-0.8b-gst-invoice-lora"
+    }
+  ],
   "period": "Dec 2026"
 }

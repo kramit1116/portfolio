@@ -44,7 +44,7 @@
   "limits": [
     "Trained on one dialect of four, so it makes far more mistakes on the others.",
     "Read sentences about farming and banking only. It hasn't been tested on conversation or noisy audio.",
-    "One training seed per result, and the trained weights aren't published."
+    "One training seed per result."
   ],
   "stack": [
     "Python",
@@ -53,6 +53,11 @@
     "pytest"
   ],
   "diagram": "RESPIN corpus (streamed on Kaggle) -> filters -> speaker-separate splits\n  -> LoRA on Whisper-small -> adapter -> transcripts -> WER / CER + error analysis\nadapter + WAV file -> streaming demo -> text per window\nspeaker in a browser -> consent -> recordings -> export",
-  "links": [],
+  "links": [
+    {
+      "label": "Model on Hugging Face",
+      "url": "https://huggingface.co/kramit1116/whisper-small-magahi-lora"
+    }
+  ],
   "period": "Dec 2026"
 }
