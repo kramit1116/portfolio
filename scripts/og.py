@@ -3,6 +3,7 @@
     python3 scripts/og.py
 """
 import json
+import base64
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from html import escape
@@ -11,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "og"
 SANS = "Geist, Google Sans Flex, Inter, Noto Sans, sans-serif"
-LAYERS = [("hood", "#13a374"), ("ai", "#3b6cf6"), ("apps", "#ff6b3d")]
+COLOURS = {"play": "#f6b91a", "apps": "#ff6b3d", "ai": "#3b6cf6", "hood": "#13a374"}
 
 
 def wrap(text: str, width: int) -> list[str]:
@@ -33,16 +34,17 @@ def balance(text: str, width: int) -> list[str]:
     return wrap(text, width)
 
 
-def stack(on: str | None) -> str:
-    """The three layers from the home page, with the project's own layer filled in."""
-    out = ""
-    for i, (area, colour) in enumerate(LAYERS):
-        y = 440 - i * 92
-        out += (
-            f'<path d="M960 {y - 88}L1120 {y}L960 {y + 88}L800 {y}z" fill="{colour if area == on or not on else "#f7f7f4"}"'
-            f' stroke="{colour if on else "#edede9"}" stroke-width="{3 if on else 8}" stroke-linejoin="round"/>'
-        )
-    return out
+def picture(webp: Path, x: int, y: int, w: int, h: int) -> str:
+    """A picture from public/ (see pictures.sh), as part of the drawing."""
+    png = subprocess.run(["magick", str(webp), "png:-"], capture_output=True, check=True).stdout
+    return f'<image x="{x}" y="{y}" width="{w}" height="{h}" href="data:image/png;base64,{base64.b64encode(png).decode()}"/>'
+
+
+def art(name: str, on: str | None) -> str:
+    if not on:
+        return picture(ROOT / "public" / "shelf-light.webp", 500, 20, 700, 579)
+    tile = f'<rect x="740" y="110" width="410" height="410" rx="44" fill="{COLOURS[on]}" fill-opacity=".2"/>'
+    return tile + picture(ROOT / "public" / "toys" / f"{name}.webp", 780, 150, 330, 330)
 
 
 def render(name: str, title: list[str], sub: str, on: str | None = None) -> None:
@@ -50,7 +52,7 @@ def render(name: str, title: list[str], sub: str, on: str | None = None) -> None
     top = 315 - (len(title) * size * 1.08) / 2 + size * 0.8
     text = "".join(f'<tspan x="80" y="{top + i * size * 1.08:.0f}">{escape(line)}</tspan>' for i, line in enumerate(title))
     svg = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-<rect width="1200" height="630" fill="#edede9"/>{stack(on)}
+<rect width="1200" height="630" fill="#edede9"/>{art(name, on)}
 <text font-family="{SANS}" font-size="{size}" font-weight="600" fill="#171717" letter-spacing="-3">{text}</text>
 <text x="80" y="92" font-family="{SANS}" font-size="26" font-weight="600" fill="#171717">{escape(sub)}</text>
 <text x="80" y="560" font-family="{SANS}" font-size="26" fill="#5a5a54">kramit1116.me</text></svg>"""

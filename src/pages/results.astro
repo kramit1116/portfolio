@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import { projects, sourceUrl } from "../data/projects";
 import { areas, areaKeys } from "../data/site";
 const rows = projects.flatMap((p) => p.results.map((r) => ({ p, r })));
-const tabs = [{ id: "all", name: "All", n: rows.length }, ...areaKeys.map((a) => ({ id: a, name: areas[a], n: rows.filter((x) => x.p.area === a).length }))];
+const tabs = [{ id: "all", name: "All", n: rows.length }, ...areaKeys.map((a) => ({ id: a, name: areas[a], n: rows.filter((x) => x.p.area === a).length })).filter((t) => t.n)];
 ---
 <Base title="Measurements · Amit Kumar Verma" description={`${rows.length} measurements from ${projects.length} projects, each linked to the file it came from.`}>
   <div class="page">
