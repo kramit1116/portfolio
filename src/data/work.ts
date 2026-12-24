@@ -12,6 +12,8 @@ export interface Work {
   stack: string[];
   code?: string;
   live?: string;
+  /** More places to go, such as an older version. */
+  also?: { label: string; url: string }[];
   /** Page on this site, for the projects that have one. */
   page?: string;
 }

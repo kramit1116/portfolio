@@ -1,6 +1,7 @@
-export type Area = "apps" | "ai" | "hood";
+export type Area = "play" | "apps" | "ai" | "hood";
 
 export const areas: Record<Area, string> = {
+  play: "Games & worlds",
   apps: "Apps",
   ai: "AI & data",
   hood: "Under the hood",

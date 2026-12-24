@@ -1,18 +1,26 @@
 [
   {
-    "id": "placement-portal",
-    "name": "Placement Portal",
-    "area": "apps",
-    "hook": "Campus placements, on one site.",
-    "text": "Students, companies and admins each get their own view of the same placement drive. I built it twice for two IIT Madras courses and got an S grade both times.",
+    "id": "scam-school",
+    "name": "Bahurupiya",
+    "area": "play",
+    "hook": "Get scammed safely, once.",
+    "text": "A pretend phone. A fake police officer shouts at you on a video call, and you learn how it feels to hang up. For parents and grandparents, in Hindi and English.",
     "stack": [
-      "Flask",
-      "Vue.js",
-      "Celery",
-      "Redis",
-      "SQLite"
+      "TypeScript"
     ],
-    "code": "https://github.com/kramit1116/Placement-Portal-V1"
+    "live": "https://scam-school.vercel.app"
+  },
+  {
+    "id": "nalanda-walk",
+    "name": "Nalanda Walk",
+    "area": "play",
+    "hook": "Walk through a university from 1,500 years ago.",
+    "text": "Hold a button and Nalanda rises out of its ruins around you. Ask any wall how sure we are that it stood there.",
+    "stack": [
+      "TypeScript",
+      "Three.js"
+    ],
+    "live": "https://nalanda-walk.vercel.app"
   },
   {
     "id": "invoice-audit-agent",
@@ -30,19 +38,43 @@
     "code": "https://github.com/kramit1116/invoice-audit-agent"
   },
   {
-    "id": "climatemind",
-    "name": "ClimateMind",
+    "id": "grocery",
+    "name": "Grocery",
     "area": "apps",
-    "hook": "Climate data on a globe you can spin.",
-    "text": "Climate data on a 3D Earth, with a simulator for trying out policies.",
+    "hook": "The corner shop, online.",
+    "text": "Customers fill a basket and check out. The shopkeeper looks after the shelves and sees what is running low.",
     "stack": [
-      "Next.js",
-      "Three.js",
-      "D3",
-      "FastAPI",
+      "Flask",
       "PostgreSQL"
     ],
-    "live": "https://climate-mind.vercel.app/"
+    "code": "https://github.com/kramit1116/grocery-web-app",
+    "live": "https://grocery-sigma-virid.vercel.app"
+  },
+  {
+    "id": "other-laws",
+    "name": "Other Laws",
+    "area": "play",
+    "hook": "One law of physics is wrong. Which one?",
+    "text": "A game of small worlds. You throw things, watch where they land, and work out what is different here.",
+    "stack": [
+      "TypeScript"
+    ],
+    "live": "https://other-laws.vercel.app"
+  },
+  {
+    "id": "placement-portal",
+    "name": "Placement Portal",
+    "area": "apps",
+    "hook": "Campus placements, on one site.",
+    "text": "Students, companies and admins each get their own view of the same placement drive. I built it twice for two IIT Madras courses and got an S grade both times.",
+    "stack": [
+      "Flask",
+      "Vue.js",
+      "Celery",
+      "Redis",
+      "SQLite"
+    ],
+    "code": "https://github.com/kramit1116/Placement-Portal-V1"
   },
   {
     "id": "llm-inference-engine",
@@ -59,6 +91,21 @@
     "code": "https://github.com/kramit1116/llm-inference-engine"
   },
   {
+    "id": "climatemind",
+    "name": "ClimateMind",
+    "area": "apps",
+    "hook": "Climate data on a globe you can spin.",
+    "text": "Climate data on a 3D Earth, with a simulator for trying out policies.",
+    "stack": [
+      "Next.js",
+      "Three.js",
+      "D3",
+      "FastAPI",
+      "PostgreSQL"
+    ],
+    "live": "https://climate-mind.vercel.app/"
+  },
+  {
     "id": "hospital-system",
     "name": "Hospital management system",
     "area": "apps",
@@ -70,6 +117,29 @@
       "SQLAlchemy"
     ],
     "code": "https://github.com/kramit1116/hospital-management-system"
+  },
+  {
+    "id": "follow-the-bell",
+    "name": "Follow the Bell",
+    "area": "play",
+    "hook": "A game to play with your eyes closed.",
+    "text": "The power is out, and you find your sister by the bells on her ankle. Blind and sighted players get exactly the same game.",
+    "stack": [
+      "TypeScript"
+    ],
+    "live": "https://follow-the-bell.vercel.app"
+  },
+  {
+    "id": "smart-mcq-solver",
+    "name": "Smart MCQ Solver",
+    "area": "ai",
+    "hook": "The exam that had already leaked.",
+    "text": "A model that answers five-option questions, and the detective work that showed why it scored so high.",
+    "stack": [
+      "Python",
+      "PyTorch",
+      "scikit-learn"
+    ]
   },
   {
     "id": "bis-saarthi",
@@ -157,6 +227,18 @@
     "code": "https://github.com/kramit1116/defect-inspection-service"
   },
   {
+    "id": "comment-classifier",
+    "name": "Comment Category Prediction",
+    "area": "ai",
+    "hook": "Sorts comments into four categories.",
+    "text": "A text classifier for a dataset where some categories are much rarer than others. It scores 0.834 macro-F1.",
+    "stack": [
+      "Python",
+      "LightGBM"
+    ],
+    "code": "https://github.com/kramit1116/MLP-Project"
+  },
+  {
     "id": "lowres-speech-recognition",
     "name": "lowres-speech-recognition",
     "area": "ai",
@@ -233,18 +315,6 @@
       "Linux"
     ],
     "code": "https://github.com/kramit1116/mini-docker"
-  },
-  {
-    "id": "comment-classifier",
-    "name": "Comment Category Prediction",
-    "area": "ai",
-    "hook": "Sorts comments into four categories.",
-    "text": "A text classifier for a dataset where some categories are much rarer than others. It scores 0.834 macro-F1.",
-    "stack": [
-      "Python",
-      "LightGBM"
-    ],
-    "code": "https://github.com/kramit1116/MLP-Project"
   },
   {
     "id": "annex-coaching",

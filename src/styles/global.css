@@ -1,6 +1,6 @@
 :root {
   --bg: #edede9; --panel: #f7f7f4; --ink: #171717; --ink-2: #3e3e39; --muted: #5a5a54; --line: #d6d6cf;
-  --apps: #ff6b3d; --ai: #3b6cf6; --hood: #13a374;
+  --play: #f6b91a; --apps: #ff6b3d; --ai: #3b6cf6; --hood: #13a374;
   --sans: "Geist Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -13,7 +13,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; transition: background 0.3s, color 0.3s; }
+body { overflow-x: clip; margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; transition: background 0.3s, color 0.3s; }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 button { font: inherit; color: inherit; }
@@ -29,6 +29,7 @@ code, pre { font-family: var(--mono); }
 .skip:focus { left: 8px; }
 .i { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--c); flex: none; }
+[data-area="play"] { --c: var(--play); }
 [data-area="apps"] { --c: var(--apps); }
 [data-area="ai"] { --c: var(--ai); }
 [data-area="hood"] { --c: var(--hood); }
@@ -56,3 +57,9 @@ html:not(.js) .tabs { display: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Moving between pages and between tabs */
+@view-transition { navigation: auto; }
+::view-transition-group(*) { animation-duration: 0.42s; animation-timing-function: var(--ease); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.22s; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
