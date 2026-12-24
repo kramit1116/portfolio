@@ -133,13 +133,16 @@
     "id": "smart-mcq-solver",
     "name": "Smart MCQ Solver",
     "area": "ai",
-    "hook": "The exam that had already leaked.",
-    "text": "A model that answers five-option questions, and the detective work that showed why it scored so high.",
+    "hook": "This model had seen the exam before.",
+    "text": "It scored 0.998 out of 1, and I found out why. Sit a short paper yourself, get your own score, and take the trick apart.",
     "stack": [
       "Python",
       "PyTorch",
-      "scikit-learn"
-    ]
+      "scikit-learn",
+      "TypeScript"
+    ],
+    "code": "https://github.com/kramit1116/smart-mcq-solver",
+    "live": "https://smart-mcq-solver.vercel.app"
   },
   {
     "id": "bis-saarthi",
