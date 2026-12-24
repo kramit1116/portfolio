@@ -18,9 +18,10 @@ export interface Work {
   page?: string;
 }
 
-export const work: Work[] = (list as Work[]).map((w) =>
-  projects.some((p) => p.slug === w.id) ? { ...w, page: `/work/${w.id}` } : w,
-);
+export const work: Work[] = (list as Work[])
+  .map((w) => (projects.some((p) => p.slug === w.id) ? { ...w, page: `/work/${w.id}` } : w))
+  // A project appears here once there is somewhere to go.
+  .filter((w) => w.live || w.page || w.code);
 
 export const workFor = (id: string) => {
   const w = work.find((x) => x.id === id);
