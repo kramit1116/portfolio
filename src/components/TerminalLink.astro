@@ -11,4 +11,13 @@
   .caret { animation: blink 1.2s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
   @media (max-width: 640px) { .launch { right: 16px; bottom: 16px; } .logo { width: 52px; height: 52px; border-radius: 16px; } .tip { display: none; } }
+  /* On a phone the button would lie on the tabs of the first screen, so it comes in while you scroll.
+     Two selectors on purpose: the CSS minifier would fold the timeline into the shorthand, which browsers reject. */
+  @supports (animation-timeline: scroll()) {
+    @media (max-width: 640px) {
+      .launch { animation: arrive linear both; }
+      a.launch { animation-timeline: scroll(root); animation-range: 260px 420px; }
+    }
+  }
+  @keyframes arrive { from { opacity: 0; visibility: hidden; transform: translateY(16px); } to { opacity: 1; visibility: visible; transform: none; } }
 </style>
