@@ -1,0 +1,29 @@
+---
+interface Props { id: string; area: string }
+const { id, area } = Astro.props;
+---
+<div class="model" data-area={area} data-id={id}>
+  <img src={`/toys/${id}.webp`} width="420" height="420" alt="" style={`view-transition-name:toy-${id}`} fetchpriority="high" />
+  <canvas aria-hidden="true"></canvas>
+</div>
+<script>
+  for (const el of document.querySelectorAll<HTMLElement>(".model")) {
+    const start = async () => {
+      try {
+        const { model } = await import("../scripts/model");
+        model(el.querySelector("canvas")!, el.dataset.id!);
+        el.classList.add("live");
+      } catch { /* no WebGL: the picture stays */ }
+    };
+    // Let the picture finish flying in from the last page first.
+    setTimeout(start, 650);
+  }
+</script>
+<style>
+  .model { position: relative; aspect-ratio: 1; border-radius: 28px; background: color-mix(in oklab, var(--c) 20%, var(--panel)); }
+  img, canvas { position: absolute; inset: 10%; width: 80%; height: 80%; }
+  canvas { inset: 0; width: 100%; height: 100%; opacity: 0; touch-action: pan-y; cursor: grab; transition: opacity 0.35s; }
+  canvas:active { cursor: grabbing; }
+  .live canvas { opacity: 1; }
+  .live img { opacity: 0; transition: opacity 0.35s; }
+</style>

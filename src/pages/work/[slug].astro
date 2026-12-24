@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Tech from "../../components/Tech.astro";
+import Model from "../../components/Model.astro";
 import { projects, sourceUrl, type Project } from "../../data/projects";
 import { areas } from "../../data/site";
 import { workFor } from "../../data/work";
@@ -18,12 +19,18 @@ const key = [p.results[p.headline], ...p.results.filter((_, j) => j !== p.headli
 <Base title={`${p.name}: ${w.hook}`} description={w.text} image={`/og/${p.slug}.png`}>
   <article>
     <a class="back" href="/#work">All work</a>
-    <p class="who" data-area={p.area}><span class="dot" />{p.name}<span class="area">{areas[p.area]}</span></p>
-    <h1>{w.hook}</h1>
-    <p class="text">{w.text}</p>
-    <div class="links">
-      <a class="btn solid" href={p.repo}>Code on GitHub</a>
-      {p.links.map((l) => <a class="btn" href={l.url}>{l.label}</a>)}
+    <div class="intro">
+      <div>
+        <p class="who" data-area={w.area}><span class="dot" />{p.name}<span class="area">{areas[w.area]}</span></p>
+        <h1>{w.hook}</h1>
+        <p class="text">{w.text}</p>
+        <div class="links">
+          {w.live && <a class="btn solid" href={w.live}>Open it</a>}
+          <a class:list={["btn", { solid: !w.live }]} href={p.repo}>Code on GitHub</a>
+          {p.links.map((l) => <a class="btn" href={l.url}>{l.label}</a>)}
+        </div>
+      </div>
+      <Model id={p.slug} area={w.area} />
     </div>
 
     <ul class="key">
@@ -91,7 +98,9 @@ const key = [p.results[p.headline], ...p.results.filter((_, j) => j !== p.headli
   .back { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); margin-bottom: 32px; }
   .who { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 500; margin-bottom: 16px; }
   .area { color: var(--muted); font-weight: 400; margin-left: 8px; }
-  h1 { font-size: clamp(38px, 6vw, 72px); line-height: 1.05; letter-spacing: -0.045em; max-width: 16ch; text-wrap: balance; }
+  .intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); gap: 40px 56px; align-items: center; }
+  @media (max-width: 860px) { .intro { grid-template-columns: minmax(0, 1fr); } .intro > :global(.model) { order: -1; max-width: 260px; width: 100%; } }
+  h1 { font-size: clamp(38px, 5.4vw, 66px); line-height: 1.05; letter-spacing: -0.045em; max-width: 16ch; text-wrap: balance; }
   .text { margin: 24px 0 32px; font-size: 20px; line-height: 1.5; max-width: 58ch; color: var(--ink-2); }
   .links { display: flex; flex-wrap: wrap; gap: 12px; }
 
