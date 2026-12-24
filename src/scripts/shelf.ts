@@ -77,7 +77,7 @@ export function shelf(root: HTMLElement, onPick: (area: string) => void) {
   const focus = (to: string) => {
     area = to;
     const b = blocks.find((k) => k.area === to);
-    if (b) Object.assign(goal, { x: b.x, y: b.y + 0.7, z: b.z, tall: Math.max(4.4, Math.max(b.w, b.d) * 1.12) });
+    if (b) Object.assign(goal, { x: b.x, y: b.y + 0.7, z: b.z, tall: Math.max(5.2, Math.max(b.w, b.d) * 1.3) });
     else Object.assign(goal, HOME);
     wake();
   };
@@ -93,7 +93,7 @@ export function shelf(root: HTMLElement, onPick: (area: string) => void) {
     s.camera.lookAt(look);
     s.fit(view.tall, view.tall * 1.2);
     for (const b of blocks) {
-      b.lift = near(b.lift, area === "all" ? 0 : area === b.area ? 0.28 : -0.45, still ? 99 : 6, dt);
+      b.lift = near(b.lift, area === "all" ? 0 : area === b.area ? 0.3 : -0.7, still ? 99 : 6, dt);
       b.group.position.y = b.y + b.lift - (1 - ease(time / 1.1)) * (3 + b.y * 2);
     }
     toys.forEach((t, i) => {

@@ -51,7 +51,8 @@ const n = work.length;
   .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
   .shelf { position: relative; align-self: stretch; margin: -40px -7vw -30px -14%; min-height: 560px; }
   canvas, .poster { position: absolute; inset: 0; width: 100%; height: 100%; }
-  canvas { touch-action: pan-y; opacity: 0; transition: opacity 0.5s; cursor: grab; }
+  /* Soft edges, so nothing is cut off when one block comes close. */
+  canvas { mask: linear-gradient(to right, transparent, #000 9%, #000 93%, transparent), linear-gradient(transparent, #000 9%, #000 92%, transparent); mask-composite: intersect; touch-action: pan-y; opacity: 0; transition: opacity 0.5s; cursor: grab; }
   canvas:active { cursor: grabbing; }
   .poster { object-fit: contain; transition: opacity 0.4s; }
   .poster.dark, :global([data-theme="dark"]) .poster.light { display: none; }

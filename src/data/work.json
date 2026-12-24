@@ -42,7 +42,7 @@
     "name": "Grocery",
     "area": "apps",
     "hook": "The corner shop, online.",
-    "text": "Customers fill a basket and check out. The shopkeeper looks after the shelves and sees what is running low.",
+    "text": "A small kirana shop. Look around without an account, fill a basket and get a bill, or open it as the shopkeeper and look after the shelves.",
     "stack": [
       "Flask",
       "PostgreSQL"
@@ -71,10 +71,10 @@
       "Flask",
       "Vue.js",
       "Celery",
-      "Redis",
-      "SQLite"
+      "PostgreSQL"
     ],
-    "code": "https://github.com/kramit1116/Placement-Portal-V1"
+    "code": "https://github.com/kramit1116/Placement-Portal-V1",
+    "live": "https://placement-portal-v1-omega.vercel.app"
   },
   {
     "id": "llm-inference-engine",
@@ -110,13 +110,13 @@
     "name": "Hospital management system",
     "area": "apps",
     "hook": "Appointments for patients, doctors and admins.",
-    "text": "Patients book, move or cancel visits. Doctors set their free hours and keep a history for each patient, and admins manage the accounts.",
+    "text": "Patients see who is free this week and book in two clicks. Doctors see who is next, and write the prescription slip. Open it as any of the three.",
     "stack": [
-      "Python",
       "Flask",
-      "SQLAlchemy"
+      "PostgreSQL"
     ],
-    "code": "https://github.com/kramit1116/hospital-management-system"
+    "code": "https://github.com/kramit1116/hospital-management-system",
+    "live": "https://hospital-appointments-theta.vercel.app"
   },
   {
     "id": "follow-the-bell",
@@ -228,15 +228,18 @@
   },
   {
     "id": "comment-classifier",
-    "name": "Comment Category Prediction",
+    "name": "Comment sorter",
     "area": "ai",
-    "hook": "Sorts comments into four categories.",
-    "text": "A text classifier for a dataset where some categories are much rarer than others. It scores 0.834 macro-F1.",
+    "hook": "Type a comment. See what the model blames.",
+    "text": "It sorts comments into four trays and marks the words that decided. It also shows how unfair one word can be: swap “new” for “Muslim” and watch.",
     "stack": [
       "Python",
-      "LightGBM"
+      "scikit-learn",
+      "LightGBM",
+      "TypeScript"
     ],
-    "code": "https://github.com/kramit1116/MLP-Project"
+    "code": "https://github.com/kramit1116/comment-category-prediction",
+    "live": "https://comment-sorter.vercel.app"
   },
   {
     "id": "lowres-speech-recognition",
