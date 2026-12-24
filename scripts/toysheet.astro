@@ -1,0 +1,30 @@
+---
+import { work } from "../data/work";
+const items = work.map((w) => ({ id: w.id, name: w.name, hook: w.hook, area: w.area, href: "#" }));
+---
+<html><body style="margin:0"><div class="shelf" data-items={JSON.stringify(items)}><canvas style="width:1500px;height:1240px"></canvas><div class="tag" hidden><strong></strong><span></span></div></div>
+<canvas id="one" style="width:420px;height:420px"></canvas><pre id="out"></pre>
+<script>
+  import { toys } from "../scripts/toys";
+  import { stage } from "../scripts/stage";
+  import { shelf } from "../scripts/shelf";
+  const out: Record<string, string> = {};
+  const big = document.querySelector<HTMLCanvasElement>(".shelf canvas")!;
+  const s = shelf(document.querySelector<HTMLElement>(".shelf")!, () => {});
+  const frames = () => new Promise((r) => setTimeout(r, 60));
+  (async () => {
+    for (const t of ["light", "dark"]) {
+      document.documentElement.dataset.theme = t;
+      await frames();
+      s.step(20); s.step(20);
+      out["shelf-" + t] = big.toDataURL("image/webp", 0.86);
+    }
+    document.documentElement.dataset.theme = "light";
+    const one = document.querySelector<HTMLCanvasElement>("#one")!;
+    const k = stage(one, { reach: 1.4, shadow: 1024 });
+    const floor = k.ground(8, 0.16); k.scene.add(floor);
+    k.camera.position.set(-5.8, 6, 8.2); k.camera.lookAt(0, 0.36, 0); k.fit(1.42);
+    for (const [id, f] of Object.entries(toys)) { const g = f(); k.scene.add(g); k.draw(); out[id] = one.toDataURL("image/webp", 0.88); k.scene.remove(g); }
+    document.querySelector("#out")!.textContent = JSON.stringify(out);
+  })();
+</script></body></html>
