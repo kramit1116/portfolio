@@ -100,16 +100,15 @@
     "id": "climatemind",
     "name": "ClimateMind",
     "area": "apps",
-    "hook": "Climate data on a globe you can spin.",
-    "text": "Climate data on a 3D Earth, with a simulator for trying out policies.",
+    "hook": "Ten excuses about the climate. Each one gets an answer.",
+    "text": "A room with ten doors. Each door is something people say to get out when the climate comes up, and the room asks back until it shuts. Next to it, the real data for every country since 1960.",
     "stack": [
       "Next.js",
-      "Three.js",
-      "D3",
-      "FastAPI",
-      "PostgreSQL"
+      "TypeScript",
+      "React",
+      "D3"
     ],
-    "live": "https://climate-mind.vercel.app/"
+    "live": "https://climatemind.vercel.app"
   },
   {
     "id": "hospital-system",
