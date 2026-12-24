@@ -328,18 +328,5 @@
       "Linux"
     ],
     "code": "https://github.com/kramit1116/mini-docker"
-  },
-  {
-    "id": "annex-coaching",
-    "name": "Annex Coaching",
-    "area": "apps",
-    "hook": "Two websites for a coaching centre in Gaya.",
-    "text": "Single-page sites for students and parents, who mostly open them on a phone.",
-    "stack": [
-      "HTML",
-      "CSS",
-      "Python"
-    ],
-    "code": "https://github.com/kramit1116/annex-coaching-website"
   }
 ]

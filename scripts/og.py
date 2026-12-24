@@ -42,7 +42,7 @@ def picture(webp: Path, x: int, y: int, w: int, h: int) -> str:
 
 def art(name: str, on: str | None) -> str:
     if not on:
-        return picture(ROOT / "public" / "shelf-light.webp", 500, 20, 700, 579)
+        return picture(ROOT / "public" / "shelf-light.webp", 575, 30, 620, 513)
     tile = f'<rect x="740" y="110" width="410" height="410" rx="44" fill="{COLOURS[on]}" fill-opacity=".2"/>'
     return tile + picture(ROOT / "public" / "toys" / f"{name}.webp", 780, 150, 330, 330)
 
