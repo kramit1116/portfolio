@@ -87,7 +87,7 @@
     "name": "llm-inference-engine",
     "area": "hood",
     "hook": "How AI chat answers quickly, built from scratch.",
-    "text": "A language-model server I wrote myself, adding one speed-up at a time and measuring each. Reusing a shared prompt cut the first reply from 6.2 s to 0.16 s.",
+    "text": "A language-model server without ready-made parts, with one speed-up added at a time and each one measured. Reusing a shared prompt cut the first reply from 6.2 s to 0.16 s.",
     "stack": [
       "Python",
       "PyTorch",
