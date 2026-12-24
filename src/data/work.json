@@ -66,15 +66,21 @@
     "name": "Placement Portal",
     "area": "apps",
     "hook": "Campus placements, on one site.",
-    "text": "Students, companies and admins each get their own view of the same placement drive. I built it twice for two IIT Madras courses and got an S grade both times.",
+    "text": "Companies drag candidates from applied to placed, students follow along, and the placement office sees everything. I built it twice for two IIT Madras courses and got an S grade both times.",
     "stack": [
-      "Flask",
       "Vue.js",
+      "Flask",
       "Celery",
       "PostgreSQL"
     ],
-    "code": "https://github.com/kramit1116/Placement-Portal-V1",
-    "live": "https://placement-portal-v1-omega.vercel.app"
+    "code": "https://github.com/kramit1116/Placement-Portal-V2",
+    "live": "https://placement-portal-v2-five.vercel.app",
+    "also": [
+      {
+        "label": "First version",
+        "url": "https://placement-portal-v1-omega.vercel.app"
+      }
+    ]
   },
   {
     "id": "llm-inference-engine",
