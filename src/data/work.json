@@ -212,14 +212,15 @@
     "name": "job-market-radar",
     "area": "apps",
     "hook": "Which skills are employers asking for?",
-    "text": "Tracks the skills in public job postings, and shows which ones your CV is missing.",
+    "text": "Tracks the skills in job postings, and shows which ones your CV is missing. The demo runs on made-up postings and has a sample CV to try.",
     "stack": [
       "Python",
       "FastAPI",
       "PostgreSQL",
       "Next.js"
     ],
-    "code": "https://github.com/kramit1116/job-market-radar"
+    "code": "https://github.com/kramit1116/job-market-radar",
+    "live": "https://job-market-radar-nine.vercel.app"
   },
   {
     "id": "defect-inspection-service",
