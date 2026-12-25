@@ -100,8 +100,8 @@
     "id": "climatemind",
     "name": "ClimateMind",
     "area": "apps",
-    "hook": "Ten excuses about the climate. Each one gets an answer.",
-    "text": "A room with ten doors. Each door is something people say to get out when the climate comes up, and the room asks back until it shuts. Next to it, the real data for every country since 1960.",
+    "hook": "Twelve excuses about the climate. Each one gets an answer.",
+    "text": "A room with twelve doors. Each door is something people say when the climate comes up, and the room asks back until it shuts. It leaves need alone and asks whom we admire. Next to it, the real data for every country since 1960.",
     "stack": [
       "Next.js",
       "TypeScript",
