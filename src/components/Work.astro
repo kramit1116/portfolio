@@ -9,9 +9,9 @@ const groups = [{ title: "Open one", note: "These are running right now.", big: 
 const goes = (w: Work) => w.live ?? w.page ?? w.code!;
 ---
 <section id="work">
-  <h2 class="sr">Work</h2>
-  <div class="bar">
-    <div class="pills" role="group" aria-label="Filter projects" data-on="all">
+  <div class="title">
+    <h2>Work</h2>
+    <div class="filters" role="group" aria-label="Filter projects" data-on="all">
       <span class="slide" aria-hidden="true"></span>
       {tabs.map((t) => <button type="button" data-area={t.id} aria-pressed={String(t.id === "all")}>{t.name}<span>{t.n}</span></button>)}
     </div>
@@ -48,9 +48,9 @@ const goes = (w: Work) => w.live ?? w.page ?? w.code!;
 
 <script>
   const section = document.querySelector<HTMLElement>("#work")!;
-  const pills = section.querySelector<HTMLElement>(".pills")!;
-  const slide = pills.querySelector<HTMLElement>(".slide")!;
-  const tabs = [...pills.querySelectorAll<HTMLButtonElement>("button")];
+  const filters = section.querySelector<HTMLElement>(".filters")!;
+  const slide = filters.querySelector<HTMLElement>(".slide")!;
+  const tabs = [...filters.querySelectorAll<HTMLButtonElement>("button")];
   const cards = [...section.querySelectorAll<HTMLElement>(".card")];
   const root = document.documentElement;
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -60,10 +60,10 @@ const goes = (w: Work) => w.live ?? w.page ?? w.code!;
     const b = tabs.find((t) => t.dataset.area === on)!;
     slide.style.width = `${b.offsetWidth}px`;
     slide.style.transform = `translateX(${b.offsetLeft}px)`;
-    b.scrollIntoView({ block: "nearest", inline: "nearest" });
+    filters.scrollLeft = b.offsetLeft - (filters.clientWidth - b.offsetWidth) / 2;
   };
   const apply = () => {
-    pills.dataset.on = on;
+    filters.dataset.on = on;
     for (const t of tabs) t.setAttribute("aria-pressed", String(t.dataset.area === on));
     for (const c of cards) c.hidden = on !== "all" && c.dataset.area !== on;
     for (const g of section.querySelectorAll<HTMLElement>(".group")) g.hidden = !g.querySelector(".card:not([hidden])");
@@ -72,18 +72,16 @@ const goes = (w: Work) => w.live ?? w.page ?? w.code!;
     if (area === on) return;
     on = area;
     mark();
+    if (from === "shelf") filters.scrollIntoView({ block: "nearest" });
     if (from !== "shelf") dispatchEvent(new CustomEvent("area", { detail: { area, from: "tabs" } }));
     history.replaceState(null, "", area === "all" ? location.pathname : `#${area}`);
-    // Coming from the tabs while deep in the list: start the new list at its top.
-    const top = section.getBoundingClientRect().top + scrollY - 8;
-    const jump = () => { if (from === "tabs" && scrollY > top) scrollTo({ top, behavior: "instant" }); };
-    if (!document.startViewTransition || calm.matches || from === "shelf") { apply(); jump(); return; }
+    if (!document.startViewTransition || calm.matches || from === "shelf") { apply(); return; }
     root.classList.add("sorting");
-    const t = document.startViewTransition(() => { apply(); jump(); });
+    const t = document.startViewTransition(apply);
     t.finished.finally(() => root.classList.remove("sorting"));
   };
-  pills.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest("button"); if (b) show(b.dataset.area!, "tabs"); });
-  pills.addEventListener("keydown", (e) => {
+  filters.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest("button"); if (b) show(b.dataset.area!, "tabs"); });
+  filters.addEventListener("keydown", (e) => {
     const step = { ArrowRight: 1, ArrowLeft: -1, Home: -99, End: 99 }[e.key];
     const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
     if (!step || i < 0) return;
@@ -93,9 +91,9 @@ const goes = (w: Work) => w.live ?? w.page ?? w.code!;
     show(next.dataset.area!, "tabs");
   });
   addEventListener("area", (e) => { const d = (e as CustomEvent).detail; if (d.from === "shelf") show(d.area, "shelf"); });
-  new ResizeObserver(mark).observe(pills);
+  new ResizeObserver(mark).observe(filters);
   mark();
-  requestAnimationFrame(() => pills.classList.add("ready"));
+  requestAnimationFrame(() => filters.classList.add("ready"));
   const wanted = location.hash.slice(1);
   if (tabs.some((t) => t.dataset.area === wanted && wanted !== "all")) { show(wanted, "link"); section.scrollIntoView({ behavior: "instant" }); }
 
@@ -116,24 +114,26 @@ const goes = (w: Work) => w.live ?? w.page ?? w.code!;
 </script>
 
 <style>
-  section { padding-top: 40px; scroll-margin-top: 8px; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .bar { position: sticky; top: 12px; z-index: 4; display: flex; justify-content: center; pointer-events: none; }
-  .pills { position: relative; display: flex; gap: 2px; max-width: 100%; padding: 5px; border-radius: 999px; background: var(--panel); box-shadow: 0 0 0 1px var(--line), 0 18px 34px -22px rgb(0 0 0 / 0.5); overflow-x: auto; scrollbar-width: none; pointer-events: auto; }
+  section { padding-top: 40px; }
+  /* The filters are part of the section and scroll away with it, so the header is the only bar on the screen. */
+  .title { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+  .title h2 { font-size: clamp(44px, 5.4vw, 64px); line-height: 1; letter-spacing: -0.05em; }
+  .filters { position: relative; display: flex; gap: 2px; max-width: 100%; padding: 5px; border: 1px solid color-mix(in srgb, var(--ink) 13%, transparent); border-radius: 999px; background: color-mix(in srgb, var(--panel) 70%, transparent); overflow-x: auto; scrollbar-width: none; }
   .slide { position: absolute; left: 0; top: 5px; bottom: 5px; border-radius: 999px; background: var(--ink); }
   .ready .slide { transition: transform 0.5s var(--ease), width 0.5s var(--ease), background 0.3s; }
-  .pills[data-on="play"] .slide { background: var(--play); } .pills[data-on="apps"] .slide { background: var(--apps); } .pills[data-on="ai"] .slide { background: var(--ai); } .pills[data-on="hood"] .slide { background: var(--hood); }
-  .pills button { position: relative; flex: none; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: none; font-weight: 500; font-size: 15px; color: var(--ink-2); cursor: pointer; transition: color 0.25s; }
-  .pills button:hover { color: var(--ink); }
-  .pills button span { margin-left: 7px; font: 400 12px var(--mono); opacity: 0.7; }
-  .pills button[aria-pressed="true"] { color: var(--bg); }
-  .pills:not([data-on="all"]) button[aria-pressed="true"] { color: #171717; }
-  .pills[data-on="ai"] button[aria-pressed="true"] { color: #fff; }
-  :global(html:not(.js)) .bar { display: none; }
+  .filters[data-on="play"] .slide { background: var(--play); } .filters[data-on="apps"] .slide { background: var(--apps); } .filters[data-on="ai"] .slide { background: var(--ai); } .filters[data-on="hood"] .slide { background: var(--hood); }
+  .filters button { position: relative; flex: none; min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: none; font-weight: 500; font-size: 15px; color: var(--ink-2); cursor: pointer; transition: color 0.25s; }
+  .filters button:hover { color: var(--ink); }
+  .filters button:focus-visible { outline-offset: -3px; border-radius: 999px; }
+  .filters button span { margin-left: 7px; font: 400 12px var(--mono); opacity: 0.75; }
+  .filters button[aria-pressed="true"] { color: var(--bg); }
+  .filters:not([data-on="all"]) button[aria-pressed="true"] { color: #171717; }
+  .filters[data-on="ai"] button[aria-pressed="true"] { color: #fff; }
+  :global(html:not(.js)) .filters { display: none; }
 
   .group { padding-top: 56px; }
   .head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; margin-bottom: 24px; }
-  .head h3 { font-size: 34px; }
+  .head h3 { font-size: 30px; }
   p { margin: 0; }
   .head p { color: var(--muted); }
   ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 20px; }
@@ -170,7 +170,7 @@ const goes = (w: Work) => w.live ?? w.page ?? w.code!;
 
   @media (max-width: 1000px) { ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 720px) {
-    .bar { justify-content: start; }
+    .title { gap: 18px; }
     ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
     .big ul { grid-template-columns: minmax(0, 1fr); gap: 44px; }
     h4 { font-size: 16.5px; } .big h4 { font-size: 23px; }

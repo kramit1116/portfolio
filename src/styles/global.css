@@ -1,19 +1,33 @@
 :root {
-  --bg: #edede9; --panel: #f7f7f4; --ink: #171717; --ink-2: #3e3e39; --muted: #5a5a54; --line: #d6d6cf;
+  --bg: #edede9; --panel: #f7f7f4; --ink: #171717; --ink-2: #3e3e39; --muted: #50504a; --line: #d6d6cf;
   --play: #f6b91a; --apps: #ff6b3d; --ai: #3b6cf6; --hood: #13a374;
   --sans: "Geist Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --head: 74px; /* the floating header and the gap above it */
+  --cover: var(--head); /* how much of the screen it covers while you scroll */
+  /* The light behind the page: orange, pink and blue from left to right, as in the header's ring */
+  --glow-l: rgb(255 138 84 / 0.46); --glow-m: rgb(236 84 160 / 0.28); --glow-r: rgb(82 122 255 / 0.42); --grain: 0.2;
+  /* The header: glass a shade lighter than the page */
+  --glass: rgb(255 255 255 / 0.6); --glass-ink: #171717; --glass-line: rgb(255 255 255 / 0.85); --glass-lift: rgb(23 23 23 / 0.1); --glass-shade: rgb(70 40 90 / 0.4);
   color-scheme: light;
 }
+@media (max-width: 700px) { :root { --head: 64px; } }
+@media (max-height: 480px) { :root { --cover: 0px; } }
 :root[data-theme="dark"] {
-  --bg: #121211; --panel: #1b1b19; --ink: #edede7; --ink-2: #cfcfc8; --muted: #a3a39b; --line: #2e2e2b;
+  --bg: #121211; --panel: #1b1b19; --ink: #edede7; --ink-2: #cfcfc8; --muted: #b1b1a9; --line: #2e2e2b;
+  --glow-l: rgb(196 74 44 / 0.48); --glow-m: rgb(190 44 128 / 0.4); --glow-r: rgb(48 92 220 / 0.52); --grain: 0.26;
+  --glass: rgb(18 17 22 / 0.72); --glass-ink: #fff; --glass-line: rgb(255 255 255 / 0.24); --glass-lift: rgb(255 255 255 / 0.17); --glass-shade: rgb(0 0 0 / 0.7);
   color-scheme: dark;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: var(--cover); }
 body { overflow-x: clip; margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; transition: background 0.3s, color 0.3s; }
+/* It stays put while the page scrolls, so the glass of the header always has colour behind it. The grain keeps the wide gradients from banding. */
+body::before, body::after { content: ""; position: fixed; inset: 0 0 auto; height: 100lvh; z-index: -1; pointer-events: none; }
+body::before { background: radial-gradient(58% 62% at 6% 4%, var(--glow-l), transparent), radial-gradient(56% 58% at 48% -4%, var(--glow-m), transparent), radial-gradient(62% 72% at 98% 2%, var(--glow-r), transparent); }
+body::after { opacity: var(--grain); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.5'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); mask: linear-gradient(#000, transparent 75%); }
 img, svg { display: block; max-width: 100%; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 button { font: inherit; color: inherit; }
@@ -62,4 +76,6 @@ html:not(.js) .tabs { display: none; }
 @view-transition { navigation: auto; }
 ::view-transition-group(*) { animation-duration: 0.42s; animation-timing-function: var(--ease); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.22s; }
+/* The glass blurs what is behind this group while things move, so the group needs the round ends too. */
+::view-transition-group(header) { border-radius: 30px; }
 @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
