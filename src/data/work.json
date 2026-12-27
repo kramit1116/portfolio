@@ -240,6 +240,18 @@
     "code": "https://github.com/kramit1116/defect-inspection-service"
   },
   {
+    "id": "co2-emissions-power-bi",
+    "name": "CO2 emissions",
+    "area": "ai",
+    "hook": "Who made the CO2 of the world?",
+    "text": "A Power BI report and an Excel dashboard for 220 countries, from 1850 to 2025. Three countries make half of it today. Per person, India is at less than half of the world average.",
+    "stack": [
+      "Power BI",
+      "Excel"
+    ],
+    "code": "https://github.com/kramit1116/co2-emissions-power-bi"
+  },
+  {
     "id": "comment-classifier",
     "name": "Comment sorter",
     "area": "ai",
