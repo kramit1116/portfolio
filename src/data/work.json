@@ -8,6 +8,7 @@
     "stack": [
       "TypeScript"
     ],
+    "code": "https://github.com/kramit1116/scam-school",
     "live": "https://scam-school.vercel.app"
   },
   {
@@ -20,6 +21,7 @@
       "TypeScript",
       "Three.js"
     ],
+    "code": "https://github.com/kramit1116/nalanda-walk",
     "live": "https://nalanda-walk.vercel.app"
   },
   {
@@ -59,6 +61,7 @@
     "stack": [
       "TypeScript"
     ],
+    "code": "https://github.com/kramit1116/other-laws",
     "live": "https://other-laws.vercel.app"
   },
   {
@@ -132,6 +135,7 @@
     "stack": [
       "TypeScript"
     ],
+    "code": "https://github.com/kramit1116/follow-the-bell",
     "live": "https://follow-the-bell.vercel.app"
   },
   {
