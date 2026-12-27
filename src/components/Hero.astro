@@ -49,7 +49,8 @@ const n = work.length;
   .how { font-size: 16px; color: var(--muted); max-width: 30ch; }
   .touch { display: none; }
   .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
-  .shelf { position: relative; align-self: stretch; margin: -40px -7vw -30px -14%; min-height: 560px; }
+  /* It reaches into the margin of the page (see .wrap), but never past the edge of the window. 1136 is 1120 and room for a scroll bar. */
+  .shelf { --edge: max(clamp(20px, 4vw, 40px), (100vw - 1136px) / 2); position: relative; align-self: stretch; margin: -40px calc(-1 * min(7vw, var(--edge))) -30px -14%; min-height: 560px; }
   canvas, .poster { position: absolute; inset: 0; width: 100%; height: 100%; }
   /* Soft edges, so nothing is cut off when one block comes close. */
   canvas { mask: linear-gradient(to right, transparent, #000 9%, #000 93%, transparent), linear-gradient(transparent, #000 9%, #000 92%, transparent); mask-composite: intersect; touch-action: pan-y; opacity: 0; transition: opacity 0.5s; cursor: grab; }
